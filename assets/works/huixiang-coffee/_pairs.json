@@ -1,0 +1,181 @@
+{
+ "pairs": [
+  {
+   "n": 1,
+   "o": "p01-o.jpg",
+   "a": "p01-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 2,
+   "o": "p02-o.jpg",
+   "a": "p02-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 10,
+   "o": "p10-o.jpg",
+   "a": "p10-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 11,
+   "o": "p11-o.jpg",
+   "a": "p11-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 12,
+   "o": "p12-o.jpg",
+   "a": "p12-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 13,
+   "o": "p13-o.jpg",
+   "a": "p13-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 14,
+   "o": "p14-o.jpg",
+   "a": "p14-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 15,
+   "o": "p15-o.jpg",
+   "a": "p15-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 16,
+   "o": "p16-o.jpg",
+   "a": "p16-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 17,
+   "o": "p17-o.jpg",
+   "a": "p17-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 18,
+   "o": "p18-o.jpg",
+   "a": "p18-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 21,
+   "o": "p21-o.jpg",
+   "a": "p21-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 22,
+   "o": "p22-o.jpg",
+   "a": "p22-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 24,
+   "o": "p24-o.jpg",
+   "a": "p24-a.jpg",
+   "aiLabel": "AI · ChatGPT 白天优化",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 3,
+   "o": "p03-o.jpg",
+   "a": "p03-a.jpg",
+   "aiLabel": "AI · 清理重绘",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 4,
+   "o": "p04-o.jpg",
+   "a": "p04-a.jpg",
+   "aiLabel": "AI · 清理重绘",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 5,
+   "o": "p05-o.jpg",
+   "a": "p05-a.jpg",
+   "aiLabel": "AI · 清理重绘",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 6,
+   "o": "p06-o.jpg",
+   "a": "p06-a.jpg",
+   "aiLabel": "AI · 清理重绘",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 8,
+   "o": "p08-o.jpg",
+   "a": "p08-a.jpg",
+   "aiLabel": "AI · 清理重绘",
+   "w": 1500,
+   "h": 844
+  }
+ ],
+ "singles": [
+  {
+   "n": 7,
+   "src": "s07.jpg",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 9,
+   "src": "s09.jpg",
+   "w": 1500,
+   "h": 844
+  },
+  {
+   "n": 25,
+   "src": "s25.jpg",
+   "w": 1500,
+   "h": 844
+  }
+ ],
+ "board": {
+  "src": "board.jpg",
+  "w": 1500,
+  "h": 2000
+ }
+}
