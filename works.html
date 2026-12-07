@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>把概念，画成能走进去的空间 · 三文一蓝文</title>
+<script src="transition.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080A;
+    --ivory: #F2EBDD;
+    --white: #FFFFFF;
+    --red: #FC2B17;
+    --orange: #FF4F12;
+    --blue: #022CFD;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --cn-black: "Noto Sans SC Black", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --serif-cn: "Noto Serif SC", "Songti SC", "STSong", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 底层极克制品牌色光晕 */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(circle 36vw at var(--mx, 50%) var(--my, 50%), rgba(2, 44, 253, 0.20) 0%, rgba(255, 79, 18, 0.06) 44%, rgba(8, 8, 10, 0) 74%),
+      radial-gradient(ellipse 58vw 36vh at 50% 106%, rgba(2, 44, 253, 0.20) 0%, rgba(8, 8, 10, 0) 64%);
+  }
+
+  /* =====================================================================
+     图层主次严格分层：
+     光标带出的高清空间切片处于底层 (z-index: 5)，永远在主视觉大字背后穿梭！
+     ===================================================================== */
+  .trail-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .trail-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #101014;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    will-change: transform, opacity, filter;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .trail-card.ratio-land {
+    width: clamp(230px, 21vw, 315px);
+    aspect-ratio: 16 / 10.5;
+  }
+  .trail-card.ratio-std {
+    width: clamp(210px, 18.5vw, 276px);
+    aspect-ratio: 4 / 3.2;
+  }
+  .trail-card.ratio-tall {
+    width: clamp(184px, 15.5vw, 232px);
+    aspect-ratio: 3 / 3.85;
+  }
+  .trail-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.84) contrast(1.04);
+    transform: scale(1.06);
+    transition: transform 0.95s var(--ease);
+  }
+  .trail-card.is-in img { transform: scale(1); }
+
+  /* 顶部极简导航 */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 78px;
+    padding: 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .brand {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ivory);
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+  }
+  .brand:hover { opacity: 1; }
+  .brand img { height: 28px; width: auto; display: block; }
+  .brand .sep { width: 1px; height: 18px; background: rgba(242, 235, 221, 0.32); }
+  .brand .cn {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+  .top-link {
+    pointer-events: auto;
+    text-decoration: none;
+    color: var(--ivory);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    opacity: 0.78;
+    transition: opacity 0.25s ease, color 0.25s ease;
+  }
+  .top-link:hover { opacity: 1; color: var(--orange); }
+
+  /* =====================================================================
+     绝对视觉主角（z-index: 22，始终清晰凌驾于底层空间图像流之上）
+     ===================================================================== */
+  .center-stage {
+    position: relative;
+    z-index: 22;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 6vw;
+    pointer-events: none;
+  }
+
+  .hero-statement {
+    font-family: var(--serif-cn);
+    font-weight: 900;
+    font-size: clamp(32px, 4.6vw, 72px);
+    line-height: 1.28;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
+    color: var(--white);
+    max-width: 1240px;
+    text-shadow: 0 10px 44px rgba(8, 8, 10, 0.94), 0 2px 14px rgba(8, 8, 10, 0.85);
+    animation: heroReveal 1s var(--ease) both;
+  }
+  .hero-statement .accent-dot {
+    color: var(--orange);
+  }
+
+  .enter-wrap {
+    margin-top: 48px;
+    pointer-events: auto;
+    animation: heroReveal 1s var(--ease) 0.16s both;
+  }
+  .enter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 38px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    box-shadow: 0 16px 44px rgba(2, 44, 253, 0.48), 0 4px 16px rgba(8, 8, 10, 0.65);
+    transition: background 0.35s ease, transform 0.38s var(--ease), box-shadow 0.38s ease;
+  }
+  .enter-btn:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 48px rgba(255, 79, 18, 0.52);
+  }
+  .enter-btn .arr {
+    display: inline-block;
+    transition: transform 0.35s var(--ease);
+  }
+  .enter-btn:hover .arr { transform: translateX(5px); }
+
+  @keyframes heroReveal {
+    from { opacity: 0; filter: blur(10px); transform: translateY(18px); }
+    to   { opacity: 1; filter: blur(0px);  transform: translateY(0); }
+  }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 0 22px; height: 68px; }
+    .brand .cn, .brand .sep { display: none; }
+    .hero-statement { font-size: clamp(26px, 7.2vw, 40px); }
+  }
+</style>
+</head>
+<body>
+  <div class="ambient" id="ambient"></div>
+  <div class="trail-stage" id="trailStage" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html#choose" aria-label="返回选择界面">
+      <img src="assets/logo_711.png" alt="711" />
+      <span class="sep" aria-hidden="true"></span>
+      <span class="cn">三文一蓝文</span>
+    </a>
+    <a class="top-link" href="index.html#choose">← 返回选择</a>
+  </header>
+
+  <main class="center-stage">
+    <h1 class="hero-statement">把概念，画成能走进去的空间<span class="accent-dot">。</span></h1>
+    <div class="enter-wrap">
+      <a class="enter-btn" id="enterBtn" href="works-index.html">
+        <span>进入空间</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="vault.js"></script>
+  <script src="works-data.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById("trailStage");
+      const ambient = document.getElementById("ambient");
+      const works = window.SE711_WORKS.getVisibleWorks();
+      const RATIOS = ["ratio-land", "ratio-std", "ratio-tall"];
+
+      works.forEach(w => { const im = new Image(); im.src = w.cover; });
+
+      let cursorIdx = 0;
+      let lastSpawnX = -9999;
+      let lastSpawnY = -9999;
+      let prevX = window.innerWidth * 0.5;
+      let prevY = window.innerHeight * 0.5;
+      let zCounter = 1;
+      const SPAWN_DIST = 82;
+      const MAX_ACTIVE = 8;
+      const activeCards = [];
+
+      function spawnCard(x, y, vx, vy) {
+        if (!works.length) return;
+        const item = works[cursorIdx % works.length];
+        const ratioCls = RATIOS[cursorIdx % RATIOS.length];
+        cursorIdx++;
+
+        const card = document.createElement("div");
+        card.className = "trail-card " + ratioCls;
+        card.style.zIndex = String(zCounter++);
+        card.innerHTML = `<img src="${item.cover}" alt="" />`;
+        stage.appendChild(card);
+        activeCards.push(card);
+
+        if (activeCards.length > MAX_ACTIVE) {
+          const oldest = activeCards.shift();
+          if (oldest && oldest.parentNode) {
+            oldest.style.transition = "opacity 0.32s ease, filter 0.32s ease";
+            oldest.style.opacity = "0";
+            oldest.style.filter = "blur(6px)";
+            setTimeout(() => oldest.remove(), 340);
+          }
+        }
+
+        const rectW = card.offsetWidth || 260;
+        const rectH = card.offsetHeight || 180;
+        const startX = x - rectW * 0.5;
+        const startY = y - rectH * 0.5;
+        const driftX = Math.max(-84, Math.min(84, vx * 1.45));
+        const driftY = Math.max(-84, Math.min(84, vy * 1.45));
+
+        card.style.transition = "none";
+        card.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) scale(0.76)`;
+        card.style.opacity = "0";
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            card.classList.add("is-in");
+            card.style.transition = "transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, filter 0.52s ease";
+            card.style.transform = `translate3d(${(startX + driftX).toFixed(1)}px, ${(startY + driftY).toFixed(1)}px, 0) scale(1)`;
+            card.style.opacity = "0.78";
+          });
+        });
+
+        setTimeout(() => {
+          if (!card.parentNode) return;
+          card.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease";
+          card.style.opacity = "0";
+          card.style.filter = "blur(9px)";
+          card.style.transform = `translate3d(${(startX + driftX * 1.28).toFixed(1)}px, ${(startY + driftY * 1.28 + 14).toFixed(1)}px, 0) scale(0.88)`;
+          setTimeout(() => {
+            const idx = activeCards.indexOf(card);
+            if (idx !== -1) activeCards.splice(idx, 1);
+            card.remove();
+          }, 660);
+        }, 920);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        const x = e.clientX;
+        const y = e.clientY;
+        ambient.style.setProperty("--mx", ((x / window.innerWidth) * 100).toFixed(1) + "%");
+        ambient.style.setProperty("--my", ((y / window.innerHeight) * 100).toFixed(1) + "%");
+
+        const vx = x - prevX;
+        const vy = y - prevY;
+        prevX = x;
+        prevY = y;
+
+        if (Math.hypot(x - lastSpawnX, y - lastSpawnY) >= SPAWN_DIST) {
+          lastSpawnX = x;
+          lastSpawnY = y;
+          spawnCard(x, y, vx, vy);
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!e.touches.length) return;
+        const t = e.touches[0];
+        if (Math.hypot(t.clientX - lastSpawnX, t.clientY - lastSpawnY) >= 68) {
+          const vx = t.clientX - prevX;
+          const vy = t.clientY - prevY;
+          prevX = t.clientX;
+          prevY = t.clientY;
+          lastSpawnX = t.clientX;
+          lastSpawnY = t.clientY;
+          spawnCard(t.clientX, t.clientY, vx, vy);
+        }
+      }, { passive: true });
+
+      // 键盘或向下滚动同样走全站统一无痕过场进入目录
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === "ArrowDown") {
+          window.SE711_TRANSITION.go("works-index.html");
+        }
+      });
+
+      let wheelAccum = 0;
+      window.addEventListener("wheel", (e) => {
+        if (e.deltaY > 0) {
+          wheelAccum += e.deltaY;
+          if (wheelAccum > 200) window.SE711_TRANSITION.go("works-index.html");
+        } else {
+          wheelAccum = 0;
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

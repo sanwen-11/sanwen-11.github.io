@@ -1,19 +1,1159 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a0a0b" />
-    <meta name="description" content="三文一蓝文 / SEVEN ELEVEN — 室内与空间设计个人作品集。档案索引式呈现：关于我、个人背景、项目档案与能力证据。" />
-    <title>三文一蓝文 / SEVEN ELEVEN — ARCHIVE INDEX</title>
-    <link rel="icon" type="image/png" href="/assets/logo_711.png" />
-    <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/wordmark_white.png" as="image" />
-    <script type="module" crossorigin src="/assets/index-D07tQ15L.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BQF3x3fw.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SEVEN ELEVEN IS WHO? · 三文一蓝文</title>
+<script src="transition.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080A;
+    --ink: #08080A;
+    --red: #FC2B17;
+    --orange: #FF4F12;
+    --blue: #022CFD;
+    --ivory: #F2EBDD;
+    --white: #FFFFFF;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --cn-black: "Noto Sans SC Black", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .h-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .h-track {
+    display: flex;
+    width: 200vw;
+    height: 100vh;
+    will-change: transform;
+  }
+  .cover {
+    flex: none;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 45.5% 44px 1fr;
+    background: var(--bg);
+  }
+
+  /* ================= 左侧海报区（严格 1:1 对照 yourbana 原图） ================= */
+  .left {
+    background: var(--bg);
+    padding: 26px 34px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* 蓝圈：三排同视觉高度、同间距的巨型标题 */
+  .title-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  /* 第 1 排：唯一哥特字体 SEVEN ELEVEN */
+  .line-1 {
+    font-family: "UnifrakturMaguntia", "Old English Text MT", serif;
+    color: var(--red);
+    font-size: clamp(128px, 13vw, 194px);
+    line-height: 0.80;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transform: scaleX(0.35) scaleY(1.05);
+    transform-origin: left top;
+    margin-bottom: -6px;
+  }
+  /* 第 2、3 排：正常高窄无衬线字体 */
+  .line-2, .line-3 {
+    font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(128px, 13vw, 194px);
+    line-height: 0.90;
+    letter-spacing: 0.01em;
+    transform: scaleY(1.05);
+    transform-origin: left top;
+  }
+  .line-2 {
+    color: var(--ivory);
+  }
+  .line-3 {
+    color: var(--blue);
+  }
+
+  /* 左下：黄圈文案 + 绿圈 711 Logo 组合 */
+  .left-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 16px;
+  }
+  /* 黄圈 */
+  .question-copy {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ivory);
+    letter-spacing: 0.02em;
+    max-width: 240px;
+  }
+  /* 绿圈 */
+  .brand-lock {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 2px;
+  }
+  .brand-lock img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+  .brand-lock .sep {
+    width: 1px;
+    height: 28px;
+    background: rgba(242, 235, 221, 0.35);
+  }
+  .brand-lock .cn-name {
+    font-family: "Noto Sans SC Black", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  /* ================= 中轴竖线导轨（去掉上方箭头，底部向右 >>> 车道符号） ================= */
+  .rail {
+    background: var(--bg);
+    border-left: 1px solid rgba(242, 235, 221, 0.22);
+    border-right: 1px solid rgba(242, 235, 221, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 30px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+  .rail:hover {
+    background: rgba(242, 235, 221, 0.06);
+    border-left-color: rgba(242, 235, 221, 0.45);
+    border-right-color: rgba(242, 235, 221, 0.45);
+  }
+  .lane-arrows {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .lane-arrows svg {
+    width: 10px;
+    height: 16px;
+    stroke: var(--ivory);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    animation: lanePulse 1.5s infinite ease-in-out;
+  }
+  .lane-arrows svg:nth-child(2) { animation-delay: 0.2s; }
+  .lane-arrows svg:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes lanePulse {
+    0%, 100% { opacity: 0.25; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(2px); }
+  }
+
+  /* ================= 右侧动态视觉区（无右上角三点、无右下角 00%） ================= */
+  .right {
+    position: relative;
+    overflow: hidden;
+    background: #09090B;
+  }
+  /* 移除静态 CSS 漂移，底图直接进入 WebGL2 物理位移场同步波动 */
+  .right-bg { display: none; }
+  .right-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(90deg, rgba(8,8,10,0.34) 0%, rgba(8,8,10,0.0) 26%, rgba(8,8,10,0.12) 100%);
+  }
+  /* React Bits WebGL2 Waves 丝滑弹性水波场 */
+  #moireCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+  }
+
+  /* ================= 第二屏：横向滚动衔接的上下选路门（个人介绍 / 个人作品） ================= */
+  .choose {
+    position: relative;
+    flex: none;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: var(--top, 1fr) var(--bottom, 1fr);
+    transition: grid-template-rows 0.85s var(--ease);
+    background: var(--ink);
+    color: var(--white);
+  }
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+    outline: none;
+  }
+  .band-profile { background: var(--orange); }
+  .band-works { background: var(--blue); border-top: 1px solid rgba(255,255,255,0.35); }
+  .band-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0 44px 0 64px;
+    min-width: 0;
+  }
+  .title {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    min-width: 0;
+  }
+  .en {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(84px, 14vh, 168px);
+    line-height: 0.86;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    transition: transform 0.85s var(--ease);
+    transform-origin: left bottom;
+  }
+  .cn-block {
+    padding-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .cn {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: clamp(26px, 3.6vh, 40px);
+    letter-spacing: 0.08em;
+  }
+  .meta {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    opacity: 0.88;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding-left: 16px;
+  }
+  .go svg {
+    width: 14px; height: 24px;
+    stroke: var(--white); stroke-width: 2.4; fill: none;
+    stroke-linecap: square; stroke-linejoin: miter;
+    opacity: 0.35;
+    transition: opacity 0.3s, transform 0.5s var(--ease);
+  }
+  .band:hover .go svg { opacity: 1; transform: translateX(6px); }
+  .band:hover .go svg:nth-child(2) { transition-delay: 0.06s; }
+  .band:hover .go svg:nth-child(3) { transition-delay: 0.12s; }
+  .band:hover .en { transform: scale(1.03); }
+
+  /* 右侧露出条（白框位置） */
+  .peek {
+    position: relative;
+    width: 11vw;
+    min-width: 120px;
+    height: 100%;
+    flex: none;
+    overflow: hidden;
+    transition: width 0.85s var(--ease);
+  }
+  .band:hover .peek, .band:focus-visible .peek { width: 42vw; }
+  .peek-profile {
+    background: var(--ink);
+    display: flex;
+    justify-content: center;
+  }
+  .logo-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+    padding-bottom: 44px;
+    height: max-content;
+    animation: trackY 22s linear infinite;
+  }
+  .logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+  }
+  .logo-item img {
+    width: 54px;
+    height: auto;
+    display: block;
+    transition: width 0.85s var(--ease);
+  }
+  .band:hover .logo-item img { width: 120px; }
+  .logo-item .sep {
+    width: 28px; height: 1px;
+    background: rgba(255,255,255,0.35);
+    transition: width 0.85s var(--ease);
+  }
+  .band:hover .logo-item .sep { width: 56px; }
+  .logo-item .name {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    transition: font-size 0.85s var(--ease);
+  }
+  .band:hover .logo-item .name { font-size: 32px; }
+  @keyframes trackY { to { transform: translateY(-50%); } }
+
+  .peek-works img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.06);
+    transition: transform 1.2s var(--ease);
+  }
+  .band:hover .peek-works img { transform: scale(1); }
+  .peek-works::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(2,44,253,0.28) 0%, rgba(2,44,253,0) 32%);
+    pointer-events: none;
+  }
+
+  .choose.leaving .band-profile { transform: translateY(-100%); transition: transform 0.7s var(--ease); }
+  .choose.leaving .band-works { transform: translateY(100%); transition: transform 0.7s var(--ease); }
+  .choose.to-profile {
+    grid-template-rows: 1fr 0fr !important;
+    transition: grid-template-rows 0.55s var(--ease);
+  }
+  .choose.to-profile .band-profile .band-main,
+  .choose.to-profile .band-profile .peek {
+    opacity: 0;
+    transition: opacity 0.32s ease;
+  }
+  .choose.to-works {
+    grid-template-rows: 0fr 1fr !important;
+    transition: grid-template-rows 0.55s var(--ease);
+  }
+  .choose.to-works .band-works .band-main,
+  .choose.to-works .band-works .peek {
+    opacity: 0;
+    transition: opacity 0.32s ease;
+  }
+</style>
+<style>@font-face{font-family:"UnifrakturMaguntia";src:url("assets/fonts/UnifrakturMaguntia-Book.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}</style>
+</head>
+<body>
+<div class="h-viewport" id="hViewport">
+  <div class="h-track" id="hTrack">
+  <main class="cover">
+    <section class="left">
+      <div class="title-stack">
+        <div class="line-1">SEVEN ELEVEN</div>
+        <div class="line-2">IS</div>
+        <div class="line-3">WHO?</div>
+      </div>
+
+      <div class="left-bottom">
+        <div class="question-copy">
+          你在等一位<br/>
+          只会照搬别人的设计、<br/>
+          没有自己想法的员工？
+        </div>
+
+        <div class="brand-lock">
+          <img src="assets/logo_711.png" alt="711" />
+          <span class="sep" aria-hidden="true"></span>
+          <span class="cn-name">三文一蓝文</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rail" title="进入下一屏">
+      <div class="lane-arrows" aria-label="向右引导">
+        <svg viewBox="0 0 10 16"><polyline points="2,2 8,8 2,14"/></svg>
+        <svg viewBox="0 0 10 16"><polyline points="2,2 8,8 2,14"/></svg>
+        <svg viewBox="0 0 10 16"><polyline points="2,2 8,8 2,14"/></svg>
+      </div>
+    </aside>
+
+    <section class="right" id="wavesWrap">
+      <div class="right-bg" aria-hidden="true"></div>
+      <div class="right-wash" aria-hidden="true"></div>
+      <canvas id="moireCanvas"></canvas>
+    </section>
+  </main>
+
+  <section class="choose" id="choose" aria-label="选择进入个人介绍或个人作品">
+
+    <a class="band band-profile" href="#profile" data-zone="top" aria-label="进入个人介绍">
+      <div class="band-main">
+        <div class="title">
+          <span class="en">PROFILE</span>
+          <span class="cn-block">
+            <span class="cn">个人介绍</span>
+            <span class="meta">学历 · 实践履历 · 设计与 AI 工具</span>
+          </span>
+        </div>
+        <span class="go" aria-hidden="true">
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+        </span>
+      </div>
+      <div class="peek peek-profile" aria-hidden="true">
+        <div class="logo-track">
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+          <div class="logo-item"><img src="assets/logo_711.png" alt=""><span class="sep"></span><span class="name">三文一蓝文</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="band band-works" href="#works" data-zone="bottom" aria-label="进入个人作品">
+      <div class="band-main">
+        <div class="title">
+          <span class="en">WORKS</span>
+          <span class="cn-block">
+            <span class="cn">个人作品</span>
+            <span class="meta">商业 · 展陈 · 居住 · 景观 · 公共艺术</span>
+          </span>
+        </div>
+        <span class="go" aria-hidden="true">
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+          <svg viewBox="0 0 14 24"><polyline points="3,3 11,12 3,21"/></svg>
+        </span>
+      </div>
+      <div class="peek peek-works" aria-hidden="true">
+        <img src="assets/works_peek.jpg" alt="">
+      </div>
+    </a>
+  </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  function fitGothic() {
+    const el = document.querySelector('.line-1');
+    const box = document.querySelector('.left');
+    if (!el || !box) return;
+    const avail = box.clientWidth - 68;
+    const rawW = el.scrollWidth;
+    if (rawW > 0) {
+      const sx = Math.min(1, avail / rawW);
+      el.style.transform = `scaleX(${sx.toFixed(4)}) scaleY(1.05)`;
+    }
+  }
+  document.fonts?.ready?.then(fitGothic);
+  window.addEventListener('resize', fitGothic);
+  fitGothic();
+
+  // React Bits 官方 WebGL2 Waves 弹性水波纹引擎（Perlin 扭转 + 弹簧阻尼位移场 + 点击水波涟漪）
+  const container = document.getElementById('wavesWrap');
+  const canvas = document.getElementById('moireCanvas');
+  const gl = canvas?.getContext('webgl2', {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false
+  });
+  if (!container || !canvas || !gl) return;
+
+  const CELL = 12, STEP = 4, INTRO_SECONDS = 1.6, RIPPLE_SPEED = 640, RIPPLE_WIDTH = 64;
+  const RIPPLE_IMPULSE = (RIPPLE_WIDTH * Math.sqrt(Math.PI / 2)) / RIPPLE_SPEED;
+  const MAX_VERTICES = 1600000;
+
+  const BG_VERTEX = `#version 300 es
+precision highp float;
+out vec2 vUv;
+void main() {
+  vec2 pos = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vUv = pos;
+  gl_Position = vec4(pos * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+  const BG_FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D uBg;
+uniform vec2 uBgSize;
+uniform sampler2D uField;
+uniform ivec2 uFieldSize;
+uniform float uCell;
+uniform float uLimit;
+uniform vec2 uView;
+uniform vec2 uDrift;
+uniform float uScale;
+uniform float uTwist;
+uniform uint uSeed;
+in vec2 vUv;
+out vec4 outColor;
+
+const vec2 GRADIENTS[12] = vec2[12](
+  vec2(1.0, 1.0), vec2(-1.0, 1.0), vec2(1.0, -1.0), vec2(-1.0, -1.0),
+  vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(1.0, 0.0), vec2(-1.0, 0.0),
+  vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(0.0, 1.0), vec2(0.0, -1.0)
+);
+vec2 gradient(vec2 cell) {
+  uvec2 q = uvec2(ivec2(cell) + 65536) + uvec2(uSeed * 7919u, uSeed * 104729u);
+  q = 1103515245u * ((q >> 1u) ^ q.yx);
+  uint n = 1103515245u * (q.x ^ (q.y >> 3u));
+  return GRADIENTS[(n >> 16u) % 12u];
+}
+float ease(float t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+float perlin(vec2 p) {
+  vec2 i = floor(p), f = p - i;
+  float n00 = dot(gradient(i), f);
+  float n10 = dot(gradient(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));
+  float n01 = dot(gradient(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));
+  float n11 = dot(gradient(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));
+  vec2 u = vec2(ease(f.x), ease(f.y));
+  return mix(mix(n00, n10, u.x), mix(n01, n11, u.x), u.y);
+}
+vec2 node(ivec2 cell) { return texelFetch(uField, clamp(cell, ivec2(0), uFieldSize - 1), 0).xy; }
+void weights(float f, out vec4 w) {
+  float g = 1.0 - f, f2 = f * f, f3 = f2 * f;
+  w = vec4(g * g * g, 3.0 * f3 - 6.0 * f2 + 4.0, -3.0 * f3 + 3.0 * f2 + 3.0 * f + 1.0, f3) / 6.0;
+}
+vec2 fieldSample(vec2 point) {
+  vec2 t = point / uCell, base = floor(t), f = t - base;
+  vec4 wx, wy; weights(f.x, wx); weights(f.y, wy);
+  ivec2 origin = ivec2(base) - 1;
+  vec2 value = vec2(0.0);
+  for (int j = 0; j < 4; j++) {
+    vec2 row = vec2(0.0);
+    for (int i = 0; i < 4; i++) row += node(origin + ivec2(i, j)) * wx[i];
+    value += row * wy[j];
+  }
+  float size = length(value);
+  float sc = size > 0.0001 ? uLimit * tanh(size / uLimit) / size : 1.0;
+  return value * sc;
+}
+
+void main() {
+  vec2 screenPos = vec2(vUv.x, 1.0 - vUv.y) * uView;
+  // 1. 鼠标/点击引发的真实水波弹簧位移场
+  vec2 shift = fieldSample(screenPos);
+  // 2. 常态轻柔流动的水波折射（让底图在静止时也像水面微漾）
+  float turn = perlin(screenPos * vec2(0.0028 / uScale, 0.0022 / uScale) + uDrift) * 6.28318 * uTwist;
+  vec2 ambient = vec2(cos(turn), sin(turn)) * 8.5;
+  vec2 totalShift = shift * 0.95 + ambient;
+
+  // cover 裁剪比例映射
+  float viewAspect = uView.x / max(uView.y, 1.0);
+  float imgAspect = uBgSize.x / max(uBgSize.y, 1.0);
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  if (viewAspect > imgAspect) {
+    float r = imgAspect / viewAspect;
+    uv.y = (uv.y - 0.5) * r + 0.5;
+  } else {
+    float r = viewAspect / imgAspect;
+    uv.x = (uv.x - 0.5) * r + 0.5;
+  }
+
+  vec2 dispUv = totalShift / uView;
+  // 边缘微弱色散（水波推进时有微妙的液态折射感）
+  float r = texture(uBg, clamp(uv - dispUv * 1.18, 0.002, 0.998)).r;
+  float g = texture(uBg, clamp(uv - dispUv * 1.00, 0.002, 0.998)).g;
+  float b = texture(uBg, clamp(uv - dispUv * 0.84, 0.002, 0.998)).b;
+  outColor = vec4(r, g, b, 1.0);
+}`;
+
+  const VERTEX = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uView;
+uniform float uRatio;
+uniform vec2 uAxis;
+uniform float uSpacing;
+uniform float uStep;
+uniform vec2 uStart;
+uniform float uAmplitude;
+uniform vec2 uFrequency;
+uniform vec2 uDrift;
+uniform float uTwist;
+uniform uint uSeed;
+uniform sampler2D uField;
+uniform ivec2 uFieldSize;
+uniform float uCell;
+uniform float uLimit;
+uniform float uReach;
+uniform float uReveal;
+uniform float uBand;
+out float vAcross;
+out float vAlong;
+out float vEnergy;
+out float vShow;
+out float vPhase;
+const vec2 GRADIENTS[12] = vec2[12](
+  vec2(1.0, 1.0), vec2(-1.0, 1.0), vec2(1.0, -1.0), vec2(-1.0, -1.0),
+  vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(1.0, 0.0), vec2(-1.0, 0.0),
+  vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(0.0, 1.0), vec2(0.0, -1.0)
+);
+vec2 gradient(vec2 cell) {
+  uvec2 q = uvec2(ivec2(cell) + 65536) + uvec2(uSeed * 7919u, uSeed * 104729u);
+  q = 1103515245u * ((q >> 1u) ^ q.yx);
+  uint n = 1103515245u * (q.x ^ (q.y >> 3u));
+  return GRADIENTS[(n >> 16u) % 12u];
+}
+float ease(float t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+float perlin(vec2 p) {
+  vec2 i = floor(p), f = p - i;
+  float n00 = dot(gradient(i), f);
+  float n10 = dot(gradient(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));
+  float n01 = dot(gradient(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));
+  float n11 = dot(gradient(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));
+  vec2 u = vec2(ease(f.x), ease(f.y));
+  return mix(mix(n00, n10, u.x), mix(n01, n11, u.x), u.y);
+}
+vec2 node(ivec2 cell) { return texelFetch(uField, clamp(cell, ivec2(0), uFieldSize - 1), 0).xy; }
+void weights(float f, out vec4 w, out vec4 d) {
+  float g = 1.0 - f, f2 = f * f, f3 = f2 * f;
+  w = vec4(g * g * g, 3.0 * f3 - 6.0 * f2 + 4.0, -3.0 * f3 + 3.0 * f2 + 3.0 * f + 1.0, f3) / 6.0;
+  d = vec4(-g * g, 3.0 * f2 - 4.0 * f, -3.0 * f2 + 2.0 * f + 1.0, f2) * 0.5;
+}
+vec2 field(vec2 point, out mat2 slope) {
+  vec2 t = point / uCell, base = floor(t), f = t - base;
+  vec4 wx, dx, wy, dy;
+  weights(f.x, wx, dx); weights(f.y, wy, dy);
+  ivec2 origin = ivec2(base) - 1;
+  vec2 value = vec2(0.0), alongX = vec2(0.0), alongY = vec2(0.0);
+  for (int j = 0; j < 4; j++) {
+    vec2 row = vec2(0.0), rowSlope = vec2(0.0);
+    for (int i = 0; i < 4; i++) {
+      vec2 tap = node(origin + ivec2(i, j));
+      row += tap * wx[i]; rowSlope += tap * dx[i];
+    }
+    value += row * wy[j]; alongX += rowSlope * wy[j]; alongY += row * dy[j];
+  }
+  float size = length(value);
+  float scale = size > 0.0001 ? uLimit * tanh(size / uLimit) / size : 1.0;
+  slope = mat2(alongX, alongY) * (scale / uCell);
+  return value * scale;
+}
+vec2 wave(vec2 rest) {
+  float turn = perlin(rest * uFrequency + uDrift) * 12.0 * uTwist;
+  vec2 local = rest + vec2(cos(turn), sin(turn) * 0.5) * uAmplitude;
+  return uView * 0.5 + vec2(local.x * uAxis.x - local.y * uAxis.y, local.x * uAxis.y + local.y * uAxis.x);
+}
+void main() {
+  int index = gl_VertexID >> 1;
+  float side = float(gl_VertexID & 1) * 2.0 - 1.0;
+  float u = uStart.x + float(gl_InstanceID) * uSpacing;
+  float v = uStart.y + float(index) * uStep;
+  vec2 flowing = wave(vec2(u, v));
+  vec2 bend = wave(vec2(u, v + uStep)) - wave(vec2(u, v - uStep));
+  mat2 slope;
+  vec2 shift = field(flowing, slope);
+  vec2 point = flowing + shift;
+  float energy = length(shift);
+  vec2 tangent = bend + slope * bend;
+  float span = max(length(tangent), 0.0001);
+  vec2 normal = vec2(-tangent.y, tangent.x) / span;
+  vec2 corner = point + normal * side * uReach / uRatio;
+  vAcross = side * uReach; vAlong = v; vEnergy = energy;
+  vShow = clamp((uReveal - abs(u)) / uBand, 0.0, 1.0);
+  uint line = uint(gl_InstanceID) * 747796405u + uSeed * 2891336453u + 1u;
+  line = ((line >> ((line >> 28u) + 4u)) ^ line) * 277803737u;
+  vPhase = float((line >> 22u) ^ line) / 4294967295.0;
+  vec2 clip = corner / uView * 2.0 - 1.0;
+  gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+}`;
+
+  const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uView;
+uniform float uRatio;
+uniform float uHalf;
+uniform float uThin;
+uniform int uStyle;
+uniform float uPeriod;
+uniform float uFlow;
+uniform vec3 uColor;
+uniform vec3 uAccent;
+uniform float uBase;
+uniform float uHeat;
+uniform float uFade;
+uniform float uOpacity;
+in float vAcross;
+in float vAlong;
+in float vEnergy;
+in float vShow;
+in float vPhase;
+out vec4 outColor;
+float smootherstep(float edge, float x) {
+  float t = clamp(x / max(edge, 0.0001), 0.0, 1.0);
+  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+void main() {
+  float coverage = clamp(uHalf + 0.5 - abs(vAcross), 0.0, 1.0) * uThin;
+  float heat = smoothstep(0.0, uHeat, vEnergy);
+  vec2 uv = gl_FragCoord.xy / (uView * uRatio);
+  float edge = uFade * 0.5;
+  float mask = smootherstep(edge, uv.x) * smootherstep(edge, 1.0 - uv.x) * smootherstep(edge, uv.y) * smootherstep(edge, 1.0 - uv.y);
+  float alpha = coverage * mix(uBase, 1.0, heat) * mask * vShow * uOpacity;
+  outColor = vec4(mix(uColor, uAccent, heat) * alpha, alpha);
+}`;
+
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const smootherstep = v => { const t = clamp(v, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src); gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+  };
+  const bgVs = compile(gl.VERTEX_SHADER, BG_VERTEX);
+  const bgFs = compile(gl.FRAGMENT_SHADER, BG_FRAGMENT);
+  const bgProgram = gl.createProgram();
+  gl.attachShader(bgProgram, bgVs); gl.attachShader(bgProgram, bgFs); gl.linkProgram(bgProgram);
+  const bgu = {};
+  for (let i = 0; i < gl.getProgramParameter(bgProgram, gl.ACTIVE_UNIFORMS); i++) {
+    const info = gl.getActiveUniform(bgProgram, i);
+    if (info) bgu[info.name] = gl.getUniformLocation(bgProgram, info.name);
+  }
+
+  const bgTexture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([12, 12, 14, 255]));
+  const bgSize = { w: 1, h: 1, ready: false };
+  const bgImg = new Image();
+  bgImg.onload = () => {
+    bgSize.w = bgImg.naturalWidth || 1;
+    bgSize.h = bgImg.naturalHeight || 1;
+    bgSize.ready = true;
+    gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgImg);
+  };
+  bgImg.src = "assets/bg_space.jpg";
+
+  const vs = compile(gl.VERTEX_SHADER, VERTEX);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);
+  const program = gl.createProgram();
+  gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  const u = {};
+  for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
+    const info = gl.getActiveUniform(program, i);
+    if (info) u[info.name] = gl.getUniformLocation(program, info.name);
+  }
+
+  const s = {
+    lineColor: [0.008, 0.173, 0.992],   // #022CFD 克莱因蓝常态波纹
+    accentColor: [0.988, 0.169, 0.090], // #FC2B17 鼠标拨动水波处泛红高亮
+    spacing: 14,
+    lineWidth: 1.15,
+    rotation: 82,
+    amplitude: 34,
+    scale: 1.05,
+    twist: 1.15,
+    speed: 0.72,
+    variation: 711,
+    mouseRadius: 190,
+    mouseStrength: 1.1,
+    bounce: 0.65,
+    returnDuration: 1.35,
+    fade: 0.06,
+    opacity: 0.88
+  };
+
+  const vao = gl.createVertexArray();
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+
+  const view = { width: 1, height: 1, ratio: 1 };
+  const grid = { cols: 0, rows: 0, shift: new Float32Array(0), speed: new Float32Array(0), top: 0, bottom: -1, left: 0, right: -1 };
+  const pointer = { x: 0, y: 0, sx: 0, sy: 0, vx: 0, vy: 0, inside: false };
+  const ripples = [];
+  const state = { flow: 0, intro: 0 };
+  let raf = 0, last = 0;
+
+  const limitOf = () => Math.max(12, s.mouseRadius * 0.5);
+  const rebuild = () => {
+    grid.cols = Math.ceil(view.width / CELL) + 2;
+    grid.rows = Math.ceil(view.height / CELL) + 2;
+    grid.shift = new Float32Array(grid.cols * grid.rows * 2);
+    grid.speed = new Float32Array(grid.cols * grid.rows * 2);
+    grid.top = 0; grid.bottom = -1; grid.left = 0; grid.right = -1;
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, grid.cols, grid.rows, 0, gl.RG, gl.FLOAT, grid.shift);
+  };
+  const include = (x0, y0, x1, y1) => {
+    const c0 = clamp(Math.floor(x0 / CELL), 0, grid.cols - 1);
+    const c1 = clamp(Math.ceil(x1 / CELL), 0, grid.cols - 1);
+    const r0 = clamp(Math.floor(y0 / CELL), 0, grid.rows - 1);
+    const r1 = clamp(Math.ceil(y1 / CELL), 0, grid.rows - 1);
+    const empty = grid.bottom < grid.top;
+    grid.top = empty ? r0 : Math.min(grid.top, r0);
+    grid.bottom = empty ? r1 : Math.max(grid.bottom, r1);
+    grid.left = empty ? c0 : Math.min(grid.left, c0);
+    grid.right = empty ? c1 : Math.max(grid.right, c1);
+  };
+  const simulate = dt => {
+    const follow = 1 - Math.exp(-dt / 0.045);
+    const nx = pointer.sx + (pointer.x - pointer.sx) * follow;
+    const ny = pointer.sy + (pointer.y - pointer.sy) * follow;
+    const blend = 1 - Math.exp(-dt / 0.06);
+    pointer.vx += ((nx - pointer.sx) / dt - pointer.vx) * blend;
+    pointer.vy += ((ny - pointer.sy) / dt - pointer.vy) * blend;
+    pointer.sx = nx; pointer.sy = ny;
+
+    const zeta = 1 - 0.85 * s.bounce;
+    const omega = 4 / (zeta * s.returnDuration);
+    const radius = s.mouseRadius;
+    const speedNow = Math.hypot(pointer.vx, pointer.vy);
+    const drive = pointer.inside ? 26000 * Math.tanh(speedNow / 1400) * s.mouseStrength : 0;
+    if (drive > 1) include(pointer.sx - radius, pointer.sy - radius, pointer.sx + radius, pointer.sy + radius);
+
+    const live = [];
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const ripple = ripples[i];
+      ripple.age += dt;
+      const front = ripple.age * RIPPLE_SPEED;
+      const life = 1 - front / ripple.range;
+      if (life <= 0) { ripples.splice(i, 1); continue; }
+      const reach = front + RIPPLE_WIDTH * 3;
+      include(ripple.x - reach, ripple.y - reach, ripple.x + reach, ripple.y + reach);
+      live.push({ x: ripple.x, y: ripple.y, front, power: (150 * omega * life * Math.sqrt(life)) / RIPPLE_IMPULSE });
+    }
+    if (grid.bottom < grid.top) return false;
+
+    const stiffness = omega * omega, damping = 2 * zeta * omega;
+    const steps = Math.min(16, Math.max(1, Math.ceil(dt / Math.min(1 / 120, 0.6 / omega))));
+    const h = dt / steps;
+    const dirX = speedNow > 0.001 ? pointer.vx / speedNow : 0;
+    const dirY = speedNow > 0.001 ? pointer.vy / speedNow : 0;
+    const { cols, shift, speed: velocity, left, right } = grid;
+    let peak = 0;
+
+    for (let row = grid.top; row <= grid.bottom; row++) {
+      const y = row * CELL;
+      for (let col = left; col <= right; col++) {
+        const x = col * CELL;
+        const index = (row * cols + col) * 2;
+        let ax = 0, ay = 0;
+        if (drive > 1) {
+          const distance = Math.hypot(x - pointer.sx, y - pointer.sy);
+          if (distance < radius) {
+            const weight = smootherstep(1 - distance / radius) * drive;
+            ax += dirX * weight; ay += dirY * weight;
+          }
+        }
+        for (const ripple of live) {
+          const ex = x - ripple.x, ey = y - ripple.y, distance = Math.hypot(ex, ey);
+          const offset = (distance - ripple.front) / RIPPLE_WIDTH;
+          if (distance > 0.001 && Math.abs(offset) < 3) {
+            const push = ripple.power * Math.exp(-offset * offset * 2) * smootherstep(distance / 56);
+            ax += (ex / distance) * push; ay += (ey / distance) * push;
+          }
+        }
+        let px = shift[index], py = shift[index + 1], vx = velocity[index], vy = velocity[index + 1];
+        for (let k = 0; k < steps; k++) {
+          vx += (ax - stiffness * px - damping * vx) * h;
+          vy += (ay - stiffness * py - damping * vy) * h;
+          px += vx * h; py += vy * h;
+        }
+        shift[index] = px; shift[index + 1] = py; velocity[index] = vx; velocity[index + 1] = vy;
+        peak = Math.max(peak, Math.abs(px) + Math.abs(py) + (Math.abs(vx) + Math.abs(vy)) * 0.05);
+      }
+    }
+    const top = grid.top, height = grid.bottom - grid.top + 1;
+    if (peak < 0.02 && drive <= 1 && !live.length) {
+      for (let row = grid.top; row <= grid.bottom; row++) {
+        shift.fill(0, (row * cols + left) * 2, (row * cols + right + 1) * 2);
+        velocity.fill(0, (row * cols + left) * 2, (row * cols + right + 1) * 2);
+      }
+      grid.top = 0; grid.bottom = -1;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, top, cols, height, gl.RG, gl.FLOAT, shift.subarray(top * cols * 2, (top + height) * cols * 2));
+    return grid.bottom >= grid.top;
+  };
+
+  const render = () => {
+    const angle = (s.rotation * Math.PI) / 180;
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const limit = limitOf();
+    const margin = s.amplitude * 1.1 + limit + s.spacing * 2 + 8;
+    const reachU = (view.width * Math.abs(cos) + view.height * Math.abs(sin)) / 2 + margin;
+    const reachV = (view.width * Math.abs(sin) + view.height * Math.abs(cos)) / 2 + margin;
+    const half = Math.ceil(reachU / s.spacing), lines = half * 2 + 1;
+    let step = STEP, samples = Math.ceil((reachV * 2) / step) + 1;
+    if (lines * samples * 2 > MAX_VERTICES) {
+      samples = Math.max(16, Math.floor(MAX_VERTICES / (lines * 2)));
+      step = (reachV * 2) / (samples - 1);
+    }
+    const width = s.lineWidth * view.ratio, halfWidth = Math.max(0.5, width / 2), reach = halfWidth + 1;
+    const progress = state.intro;
+    const reveal = (1 - Math.pow(1 - clamp(progress / 0.7, 0, 1), 3)) * reachU * 1.3;
+    const swell = smootherstep((progress - 0.1) / 0.9);
+    const flowTime = state.flow + s.variation * 37.1;
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    // Pass 1：用同一套水波位移场渲染并实时扭曲底图
+    if (bgSize.ready) {
+      gl.disable(gl.BLEND);
+      gl.useProgram(bgProgram);
+      gl.bindVertexArray(vao);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+      gl.uniform1i(bgu.uBg, 0);
+      gl.uniform2f(bgu.uBgSize, bgSize.w, bgSize.h);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.uniform1i(bgu.uField, 1);
+      gl.uniform2i(bgu.uFieldSize, grid.cols, grid.rows);
+      gl.uniform1f(bgu.uCell, CELL);
+      gl.uniform1f(bgu.uLimit, limit);
+      gl.uniform2f(bgu.uView, view.width, view.height);
+      gl.uniform2f(bgu.uDrift, flowTime * 0.035, flowTime * 0.012);
+      gl.uniform1f(bgu.uScale, s.scale);
+      gl.uniform1f(bgu.uTwist, s.twist);
+      gl.uniform1ui(bgu.uSeed, s.variation);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    // Pass 2：叠加同步波动的 Waves 水波纹线
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(program);
+    gl.bindVertexArray(vao);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.uniform1i(u.uField, 0);
+    gl.uniform2f(u.uView, view.width, view.height);
+    gl.uniform1f(u.uRatio, view.ratio);
+    gl.uniform2f(u.uAxis, cos, sin);
+    gl.uniform1f(u.uSpacing, s.spacing);
+    gl.uniform1f(u.uStep, step);
+    gl.uniform2f(u.uStart, -half * s.spacing, -reachV);
+    gl.uniform1f(u.uAmplitude, s.amplitude * swell);
+    gl.uniform2f(u.uFrequency, 0.002 / s.scale, 0.0015 / s.scale);
+    gl.uniform2f(u.uDrift, flowTime * 0.025, flowTime * 0.0075);
+    gl.uniform1f(u.uTwist, s.twist);
+    gl.uniform1ui(u.uSeed, s.variation);
+    gl.uniform2i(u.uFieldSize, grid.cols, grid.rows);
+    gl.uniform1f(u.uCell, CELL);
+    gl.uniform1f(u.uLimit, limit);
+    gl.uniform1f(u.uReach, reach);
+    gl.uniform1f(u.uReveal, reveal);
+    gl.uniform1f(u.uBand, Math.max(1, reachU * 0.3));
+    gl.uniform1f(u.uHalf, halfWidth);
+    gl.uniform1f(u.uThin, Math.min(1, width));
+    gl.uniform1i(u.uStyle, 0);
+    gl.uniform1f(u.uPeriod, s.spacing * 2.6);
+    gl.uniform1f(u.uFlow, (state.flow * 16) % (s.spacing * 2.6));
+    gl.uniform3fv(u.uColor, s.lineColor);
+    gl.uniform3fv(u.uAccent, s.accentColor);
+    gl.uniform1f(u.uBase, 0.68);
+    gl.uniform1f(u.uHeat, limit * 0.45);
+    gl.uniform1f(u.uFade, s.fade);
+    gl.uniform1f(u.uOpacity, s.opacity);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, samples * 2, lines);
+  };
+
+  const frame = now => {
+    const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
+    last = now;
+    state.flow += dt * s.speed;
+    if (state.intro < 1) state.intro = Math.min(1, state.intro + dt / INTRO_SECONDS);
+    simulate(dt);
+    render();
+    raf = requestAnimationFrame(frame);
+  };
+
+  const resize = () => {
+    const width = Math.max(1, container.clientWidth), height = Math.max(1, container.clientHeight);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    view.width = width; view.height = height;
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
+    view.ratio = canvas.width / width;
+    rebuild();
+    render();
+  };
+
+  const place = (event, snap) => {
+    const rect = container.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
+    if (snap || (inside && !pointer.inside)) { pointer.sx = x; pointer.sy = y; pointer.vx = 0; pointer.vy = 0; }
+    pointer.inside = inside; pointer.x = x; pointer.y = y;
+    return { x, y, rect, inside };
+  };
+
+  window.addEventListener('pointermove', e => place(e, false), { passive: true });
+  window.addEventListener('pointerdown', e => {
+    const { x, y, rect, inside } = place(e, e.pointerType !== 'mouse');
+    if (inside) {
+      ripples.push({ x, y, age: 0, range: Math.max(360, Math.hypot(rect.width, rect.height) * 0.6) });
+      if (ripples.length > 6) ripples.shift();
+    }
+  }, { passive: true });
+  window.addEventListener('resize', resize);
+  resize();
+  raf = requestAnimationFrame(frame);
+
+  // ================= yourbana 式丝滑横向滚动衔接（滚轮上下/左右、触控滑动、键盘、中轴导轨联动） =================
+  const track = document.getElementById('hTrack');
+  let targetX = 0;
+  let currentX = 0;
+  const maxScroll = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  const clampX = v => Math.max(0, Math.min(maxScroll(), v));
+
+  window.addEventListener('wheel', e => {
+    e.preventDefault();
+    const mult = e.deltaMode === 1 ? 36 : (e.deltaMode === 2 ? window.innerHeight : 1);
+    const delta = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * mult * 1.15;
+    targetX = clampX(targetX + delta);
+  }, { passive: false });
+
+  // 触摸滑动支持
+  let touchStartX = 0, touchStartY = 0, touchBaseX = 0, touching = false;
+  window.addEventListener('touchstart', e => {
+    if (!e.touches.length) return;
+    touching = true;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchBaseX = targetX;
+  }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (!touching || !e.touches.length) return;
+    const dx = touchStartX - e.touches[0].clientX;
+    const dy = touchStartY - e.touches[0].clientY;
+    targetX = clampX(touchBaseX + (Math.abs(dx) >= Math.abs(dy) ? dx : dy) * 1.35);
+  }, { passive: true });
+  window.addEventListener('touchend', () => { touching = false; }, { passive: true });
+
+  // 点击中轴 >>> 平滑横向滚到第二屏
+  document.querySelector('.rail')?.addEventListener('click', () => { targetX = maxScroll(); });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') targetX = maxScroll();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') targetX = 0;
+  });
+  window.addEventListener('resize', () => {
+    const ratio = maxScroll() > 0 ? targetX / maxScroll() : 0;
+    targetX = clampX(ratio * maxScroll());
+    currentX = clampX(currentX);
+  });
+
+  // 支持从个人介绍页返回时直接落回第二屏选路门（index.html#choose）
+  if (window.location.hash === '#choose') {
+    targetX = currentX = maxScroll();
+    track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+  }
+
+  // 惯性阻尼动画循环
+  (function tickScroll() {
+    currentX += (targetX - currentX) * 0.09;
+    if (Math.abs(targetX - currentX) < 0.15) currentX = targetX;
+    track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+    requestAnimationFrame(tickScroll);
+  })();
+
+  // 第二屏选路门：悬停挤压 + 点击橙色块无缝进入个人介绍页
+  const choose = document.getElementById('choose');
+  let leavingPage = false;
+  choose.querySelectorAll('.band').forEach(b => {
+    b.addEventListener('mouseenter', () => {
+      if (leavingPage) return;
+      const top = b.dataset.zone === 'top';
+      choose.style.setProperty('--top', top ? '1.55fr' : '0.75fr');
+      choose.style.setProperty('--bottom', top ? '0.75fr' : '1.55fr');
+    });
+    b.addEventListener('mouseleave', () => {
+      if (leavingPage) return;
+      choose.style.setProperty('--top', '1fr');
+      choose.style.setProperty('--bottom', '1fr');
+    });
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      if (leavingPage) return;
+      leavingPage = true;
+      if (b.dataset.zone === 'top') {
+        choose.classList.add('to-profile');
+        try {
+          sessionStorage.setItem('se711_page_tr', JSON.stringify({
+            bg: '#FF4F12', edge: '#FFFFFF', dir: 'up', mark: false, ts: Date.now()
+          }));
+        } catch (_) {}
+        setTimeout(() => { window.location.href = 'profile.html'; }, 480);
+      } else {
+        choose.classList.add('to-works');
+        try {
+          sessionStorage.setItem('se711_page_tr', JSON.stringify({
+            bg: '#022CFD', edge: '#FF4F12', dir: 'up', mark: false, ts: Date.now()
+          }));
+        } catch (_) {}
+        setTimeout(() => { window.location.href = 'works.html'; }, 480);
+      }
+    });
+  });
+})();
+</script>
+</body>
 </html>

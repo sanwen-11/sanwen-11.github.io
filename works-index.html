@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>空间序列 · 三文一蓝文</title>
+<script src="transition.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080A;
+    --surface: #0E0E12;
+    --ivory: #F2EBDD;
+    --white: #FFFFFF;
+    --blue: #022CFD;
+    --orange: #FF4F12;
+    --red: #FC2B17;
+    --muted: rgba(242, 235, 221, 0.56);
+    --line: rgba(242, 235, 221, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --serif-cn: "Noto Serif SC", "Songti SC", "STSong", serif;
+    --serif-en: "Bodoni Moda", Georgia, serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --cn-black: "Noto Sans SC Black", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ivory);
+    overflow-x: clip;
+  }
+
+  /* 顶部极简导航（无多余蓝底封面、无滚动条、无分类筛选，直接进入 Studioilse 作品流） */
+  .topbar {
+    position: sticky;
+    top: 0; left: 0; right: 0;
+    height: 76px;
+    padding: 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    background: rgba(8, 8, 10, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242, 235, 221, 0.08);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ivory);
+  }
+  .brand img { height: 26px; width: auto; display: block; }
+  .brand .sep { width: 1px; height: 18px; background: rgba(242, 235, 221, 0.30); }
+  .brand .cn {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--ivory);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    opacity: 0.72;
+    transition: opacity 0.25s ease, color 0.25s ease;
+  }
+  .nav-link:hover { opacity: 1; color: var(--orange); }
+
+  /* =====================================================================
+     严格复刻 studioilse.com：58% 贴满屏幕边缘大图 / 42% 极净留白 左右交替
+     仅在 <= 640px 手机竖屏才折行，桌面与分屏窗口永远保持左图右文 / 左文右图！
+     ===================================================================== */
+  .works-stream {
+    padding: 86px 0 140px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(96px, 11vw, 176px);
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    outline: none;
+    background: radial-gradient(ellipse 38% 68% at 74% 50%, var(--brand-aura, rgba(2, 44, 253, 0.12)) 0%, rgba(8, 8, 10, 0) 72%);
+    transition: background 0.55s ease;
+  }
+  .work-row.even {
+    grid-template-columns: 42% 58%;
+    background: radial-gradient(ellipse 38% 68% at 26% 50%, var(--brand-aura, rgba(2, 44, 253, 0.12)) 0%, rgba(8, 8, 10, 0) 72%);
+  }
+  .work-row.even .row-media { order: 2; }
+  .work-row.even .row-copy  { order: 1; padding: 0 5.5vw 0 6.5vw; }
+
+  /* 58% 贴边大图视窗（100% 保持效果图原色，Studioilse 平滑视差与克制入场） */
+  .row-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10.2;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .js-ready .row-media {
+    clip-path: inset(5% 0% 5% 0%);
+    opacity: 0;
+    transition: clip-path 1.05s var(--ease-out), opacity 0.9s var(--ease);
+  }
+  .js-ready .work-row.in-view .row-media {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  .row-media img {
+    width: 100%;
+    height: 116%;
+    margin-top: -8%;
+    object-fit: cover;
+    display: block;
+    will-change: transform;
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.01);
+    transition: transform 0.9s var(--ease-out), filter 0.6s ease;
+  }
+  .work-row:hover .row-media img {
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.045);
+    filter: contrast(1.03) brightness(1.02);
+  }
+
+  /* 42% 留白文字叙事区：干净大方，克制点缀红/橙/克莱因蓝品牌色标 */
+  .row-copy {
+    position: relative;
+    padding: 0 6.5vw 0 5.5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .js-ready .row-copy > * {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s var(--ease) 0.12s, transform 0.9s var(--ease) 0.12s;
+  }
+  .js-ready .work-row.in-view .row-copy > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .row-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row-cat {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--brand-color, #FF4F12);
+  }
+  .row-rule {
+    width: 28px;
+    height: 2px;
+    background: var(--brand-color, #FF4F12);
+    transition: width 0.5s var(--ease);
+  }
+  .work-row:hover .row-rule { width: 58px; }
+
+  .row-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 44px);
+    line-height: 1.24;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    transition: color 0.35s ease;
+  }
+  .row-brief {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+    color: rgba(242, 235, 221, 0.72);
+    max-width: 390px;
+    white-space: pre-line;
+  }
+
+  /* 底部极简页脚 + 右下角低调私密档案入口（0117） */
+  .dir-footer {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 58px 52px 86px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .foot-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .foot-links a {
+    text-decoration: none;
+    color: var(--ivory);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    opacity: 0.72;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+  .foot-links a:hover { opacity: 1; color: var(--orange); }
+
+  /* 藏于页脚角落的私密口令入口 */
+  .vault-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .vault-trigger {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(242, 235, 221, 0.14);
+    color: rgba(242, 235, 221, 0.48);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .vault-trigger:hover {
+    color: var(--ivory);
+    border-color: rgba(242, 235, 221, 0.42);
+  }
+  .vault-trigger.unlocked {
+    color: var(--orange);
+    border-color: rgba(255, 79, 18, 0.45);
+    cursor: pointer;
+  }
+  .vault-form {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .vault-form.open { display: inline-flex; }
+  .vault-input {
+    width: 88px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(242, 235, 221, 0.28);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-align: center;
+    outline: none;
+  }
+  .vault-input:focus { border-color: var(--orange); }
+  .vault-input.err { border-color: var(--red); animation: shake 0.32s ease; }
+  .vault-submit {
+    appearance: none;
+    background: var(--blue);
+    border: none;
+    color: var(--white);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+  .vault-submit:hover { background: var(--orange); }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* 仅在真正手机竖屏（<= 640px）时折为单列，桌面及任何分屏窗口永远保持 Studioilse 左右 58:42 交替！ */
+  @media (max-width: 640px) {
+    .topbar { padding: 0 20px; height: 66px; }
+    .brand .cn, .brand .sep { display: none; }
+    .works-stream { padding: 48px 0 88px; gap: 72px; }
+    .work-row, .work-row.even { grid-template-columns: 1fr; gap: 24px; }
+    .work-row.even .row-media { order: 1; }
+    .work-row.even .row-copy, .row-copy { order: 2; padding: 0 22px; }
+    .dir-footer { padding: 44px 22px 68px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html#choose" aria-label="返回选择界面">
+      <img src="assets/logo_711.png" alt="711" />
+      <span class="sep" aria-hidden="true"></span>
+      <span class="cn">三文一蓝文</span>
+    </a>
+    <nav class="top-links">
+      <a class="nav-link" href="works.html">封面互动</a>
+      <a class="nav-link" href="index.html#choose">← 返回选择</a>
+    </nav>
+  </header>
+
+  <main class="works-stream" id="worksStream"></main>
+
+  <footer class="dir-footer">
+    <div class="foot-links">
+      <a href="index.html#choose">← 返回选择界面</a>
+      <a href="profile.html">个人介绍 →</a>
+    </div>
+
+    <div class="vault-box">
+      <button class="vault-trigger" id="vaultTrigger" type="button">私密档案</button>
+      <form class="vault-form" id="vaultForm">
+        <input class="vault-input" id="vaultInput" type="password" inputmode="numeric" maxlength="8" placeholder="口令" aria-label="输入私密口令" />
+        <button class="vault-submit" type="submit">开启</button>
+      </form>
+    </div>
+  </footer>
+
+  <script src="vault.js"></script>
+  <script src="works-data.js"></script>
+  <script>
+    (function () {
+      document.documentElement.classList.add("js-ready");
+
+      const stream = document.getElementById("worksStream");
+      const vaultTrigger = document.getElementById("vaultTrigger");
+      const vaultForm = document.getElementById("vaultForm");
+      const vaultInput = document.getElementById("vaultInput");
+
+      // 克制轮替的品牌三原色（橙 / 克莱因蓝 / 红）
+      const BRAND_CYCLE = [
+        { color: "#FF4F12", aura: "rgba(255, 79, 18, 0.11)" },
+        { color: "#3B63FF", aura: "rgba(2, 44, 253, 0.14)" },
+        { color: "#FC2B17", aura: "rgba(252, 43, 23, 0.10)" }
+      ];
+
+      let io = null;
+
+      function syncVaultUI() {
+        if (window.SE711_WORKS.isUnlocked()) {
+          vaultTrigger.textContent = "已解锁 · 点击锁定";
+          vaultTrigger.classList.add("unlocked");
+          vaultForm.classList.remove("open");
+        } else {
+          vaultTrigger.textContent = "私密档案";
+          vaultTrigger.classList.remove("unlocked");
+        }
+      }
+
+      function renderStream() {
+        const list = window.SE711_WORKS.getVisibleWorks();
+
+        stream.innerHTML = list.map((w, idx) => {
+          const isEven = idx % 2 === 1;
+          const tone = BRAND_CYCLE[idx % BRAND_CYCLE.length];
+          return `
+            <a class="work-row ${isEven ? "even" : "odd"}" href="work.html?slug=${encodeURIComponent(w.slug)}"
+               style="--brand-color:${tone.color};--brand-aura:${tone.aura};">
+              <div class="row-media">
+                <img src="${w.cover}" alt="${w.title}" loading="${idx < 2 ? "eager" : "lazy"}" />
+              </div>
+              <div class="row-copy">
+                <div class="row-meta">
+                  <span class="row-cat">${w.categoryEn} · ${w.categoryCn}</span>
+                  <span class="row-rule" aria-hidden="true"></span>
+                </div>
+                <h2 class="row-title">${w.title}</h2>
+                <p class="row-brief">${w.indexBrief}</p>
+              </div>
+            </a>
+          `;
+        }).join("");
+
+        if (io) io.disconnect();
+        if ("IntersectionObserver" in window) {
+          io = new IntersectionObserver((entries) => {
+            entries.forEach(ent => {
+              if (ent.isIntersecting) {
+                ent.target.classList.add("in-view");
+                io.unobserve(ent.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+          stream.querySelectorAll(".work-row").forEach(row => io.observe(row));
+        } else {
+          stream.querySelectorAll(".work-row").forEach(row => row.classList.add("in-view"));
+        }
+
+        updateParallax();
+      }
+
+      function updateParallax() {
+        const vh = window.innerHeight || 900;
+        stream.querySelectorAll(".work-row").forEach(row => {
+          const media = row.querySelector(".row-media");
+          if (!media) return;
+          const rect = media.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) return;
+          const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const py = Math.max(-44, Math.min(44, progress * -50));
+          media.style.setProperty("--py", py.toFixed(1) + "px");
+        });
+      }
+
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            updateParallax();
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateParallax);
+
+      vaultTrigger.addEventListener("click", () => {
+        if (window.SE711_WORKS.isUnlocked()) {
+          window.SE711_VAULT.lock();
+          syncVaultUI();
+          renderStream();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        vaultForm.classList.toggle("open");
+        if (vaultForm.classList.contains("open")) {
+          setTimeout(() => vaultInput.focus(), 40);
+        }
+      });
+
+      vaultForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = vaultForm.querySelector(".vault-submit");
+        if (btn) { btn.disabled = true; btn.textContent = "解密中"; }
+        const ok = await window.SE711_VAULT.unlock(vaultInput.value, false);
+        if (btn) { btn.disabled = false; btn.textContent = "开启"; }
+        if (ok) {
+          vaultInput.value = "";
+          syncVaultUI();
+          renderStream();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          vaultInput.classList.remove("err");
+          void vaultInput.offsetWidth;
+          vaultInput.classList.add("err");
+        }
+      });
+
+      (async () => {
+        if (window.SE711_VAULT.hasStoredKey()) {
+          await window.SE711_VAULT.restore(false);
+        }
+        syncVaultUI();
+        renderStream();
+      })();
+    })();
+  </script>
+</body>
+</html>

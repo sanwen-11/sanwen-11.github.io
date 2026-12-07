@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>个人介绍 · PROFILE · 三文一蓝文</title>
+<script src="transition.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Noto+Serif+SC:wght@700;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080A;
+    --red: #FC2B17;
+    --orange: #FF4F12;
+    --blue: #022CFD;
+    --ivory: #F2EBDD;
+    --white: #FFFFFF;
+    --muted: rgba(242, 235, 221, 0.62);
+    --rule: rgba(242, 235, 221, 0.24);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --cn-black: "Noto Sans SC Black", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --serif-cn: "Noto Serif SC", "Songti SC", serif;
+    --serif-art: "Bodoni Moda", Georgia, serif;
+    --anton: "Anton", Impact, "Arial Narrow", sans-serif;
+    --gothic: "UnifrakturMaguntia", "Old English Text MT", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    transition: opacity 0.4s var(--ease);
+  }
+  body.returning { opacity: 0; }
+
+  /* ==================== 顶栏：保留我们自己的 711 | 三文一蓝文 锁定组合 + ulakluz 裸排极简导栏 ==================== */
+  .topbar {
+    height: 86px;
+    padding: 0 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(242, 235, 221, 0.14);
+    background: var(--bg);
+    position: relative;
+    z-index: 30;
+  }
+  .brand-lock {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--ivory);
+  }
+  .brand-lock img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+  .brand-lock .sep {
+    width: 1px;
+    height: 24px;
+    background: rgba(242, 235, 221, 0.35);
+  }
+  .brand-lock .cn-name {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    color: var(--ivory);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .nav-links a {
+    color: var(--ivory);
+    text-decoration: none;
+    opacity: 0.78;
+    transition: opacity 0.25s, color 0.25s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--orange); }
+  .nav-links a.back-btn {
+    opacity: 1;
+    color: var(--orange);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ==================== 开屏 Hero：方案 2 打招呼 + 中英悬停3D翻转与磁吸微互动 ==================== */
+  .hero {
+    height: calc(100vh - 110px);
+    min-height: 560px;
+    padding: 0 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .greet-line {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: riseIn 0.9s var(--ease) forwards;
+  }
+  .greet-line:nth-child(1) { animation-delay: 0.06s; }
+  .greet-line:nth-child(2) { animation-delay: 0.16s; }
+  .greet-line:nth-child(3) { animation-delay: 0.26s; }
+
+  /* 悬停中英原地上下翻转微互动词块 */
+  .flip-word {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    cursor: pointer;
+    line-height: 0.96;
+    padding: 4px 6px 6px 0;
+    vertical-align: middle;
+    transition: transform 0.35s var(--ease), padding-right 0.45s var(--ease);
+  }
+  .flip-word[data-push]:hover,
+  .flip-word[data-push].flipped {
+    padding-right: 0.72em;
+  }
+  .flip-word[data-wide] {
+    min-width: 4.8em;
+  }
+  .flip-word > span {
+    display: inline-block;
+    white-space: nowrap;
+    transition: transform 0.56s var(--ease), opacity 0.42s var(--ease);
+    will-change: transform, opacity;
+  }
+  .flip-word .face-en {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  .flip-word .face-cn {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    transform: translateY(110%);
+    opacity: 0;
+    font-family: var(--cn-black);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .flip-word:hover .face-en,
+  .flip-word.flipped .face-en {
+    transform: translateY(-108%);
+    opacity: 0;
+  }
+  .flip-word:hover .face-cn,
+  .flip-word.flipped .face-cn {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  .g-anton {
+    font-family: var(--anton);
+    text-transform: uppercase;
+    font-size: clamp(82px, 11vw, 162px);
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+  }
+  .g-cn-size {
+    font-size: clamp(72px, 9.6vw, 142px);
+    color: var(--orange);
+  }
+  .g-cn-size.blue {
+    color: var(--blue);
+  }
+  .g-gothic {
+    font-family: var(--gothic);
+    text-transform: uppercase;
+    color: var(--red);
+    font-size: clamp(86px, 11.4vw, 166px);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    display: inline-block;
+  }
+  .g-gothic-inner {
+    display: inline-block;
+    transform: scaleX(0.46) scaleY(1.06);
+    transform-origin: left center;
+    white-space: nowrap;
+  }
+  /* 原版 711 Logo 弹性微互动 */
+  .hero-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-logo-mark img {
+    height: clamp(72px, 9.4vw, 138px);
+    width: auto;
+    display: block;
+  }
+  .hero-logo-mark:hover {
+    transform: scale(1.1) rotate(-4deg);
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== 第 01 章 · 开篇宣言（品牌橙 #FF4F12 · 300vh 滚动轨道，右侧三条逐条单独登场） ==================== */
+  .sec-manifesto {
+    position: relative;
+    height: 300vh;
+    background: var(--orange);
+    color: var(--white);
+    padding: 0 64px;
+  }
+  .manifesto-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+  }
+  /* 位置①：左 36% 从橙色块顶缘直接垂下钉死 */
+  .manifesto-sticky {
+    flex: 0 0 36%;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+  }
+  .manifesto-hang {
+    width: 100%;
+    height: 84vh;
+    max-height: 780px;
+    background: #FFFFFF;
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+  }
+  .manifesto-hang video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px 14px;
+    display: block;
+    background: #FFFFFF;
+  }
+
+  /* 右 64%：单条居中舞台，往下滚一条展示完再换下一条 */
+  .manifesto-stage {
+    flex: 1;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .m1-slide {
+    position: absolute;
+    left: 0; right: 0;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: 18px;
+    opacity: 0;
+    transform: translateY(44px);
+    pointer-events: none;
+    transition: opacity 0.55s var(--ease), transform 0.65s var(--ease);
+  }
+  .m1-slide.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .m1-slide.is-past {
+    opacity: 0;
+    transform: translateY(-44px);
+  }
+  .m1-strike {
+    position: relative;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    color: rgba(8, 8, 10, 0.62);
+    white-space: nowrap;
+  }
+  /* 动态黑线划掉旧模板通病 */
+  .m1-strike::after {
+    content: "";
+    position: absolute;
+    left: -4px; right: -4px;
+    top: 52%;
+    height: 3px;
+    background: var(--bg);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.55s var(--ease) 0.12s;
+  }
+  .m1-slide.is-active .m1-strike::after {
+    transform: scaleX(1);
+  }
+  .m1-arrow {
+    font-family: var(--anton);
+    font-size: 34px;
+    color: var(--bg);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.45s var(--ease) 0.22s, transform 0.45s var(--ease) 0.22s;
+  }
+  .m1-slide.is-active .m1-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .m1-yes {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: clamp(28px, 2.85vw, 44px);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity 0.55s var(--ease) 0.28s, transform 0.55s var(--ease) 0.28s;
+  }
+  .m1-slide.is-active .m1-yes {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .m1-inline-logo {
+    height: 1.05em;
+    width: auto;
+    display: inline-block;
+    filter: drop-shadow(0 2px 6px rgba(8, 8, 10, 0.35));
+  }
+
+  /* ==================== ulakluz 核心粘性章节：100vh 钉死层（实色巨字 + 当前章素材） + 独立通道滚文字 ==================== */
+  .sticky-chapter {
+    position: relative;
+    background: var(--bg);
+    padding: 0 64px;
+    border-top: 1px solid rgba(242, 235, 221, 0.12);
+  }
+  .pin-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-width: 1320px;
+    margin: 0 auto;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 28px;
+    z-index: 2;
+  }
+  /* 底部遮罩：让滚下来的段落平滑隐入黑曜底，绝不和底部 100% 实色巨字重叠糊掉 */
+  .floor-mask {
+    position: absolute;
+    left: -80px;
+    right: -80px;
+    bottom: 0;
+    height: 30vh;
+    background: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, var(--bg) 28%, var(--bg) 100%);
+    z-index: -1;
+  }
+  .stage-rule {
+    width: 60%;
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 16px;
+  }
+  /* 底部钉死的 100% 实色特殊字体大标（混排哥特首字母 / 高反差斜体衬线 / Anton，保留我们的锋利辨识度） */
+  .pinned-wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    line-height: 0.84;
+    user-select: none;
+  }
+  .pw-en {
+    font-family: var(--serif-art);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(88px, 13.5vw, 196px);
+    letter-spacing: -0.03em;
+    color: var(--ivory);
+  }
+  .pw-en .g-init {
+    font-family: var(--gothic);
+    font-style: normal;
+    text-transform: uppercase;
+    color: var(--orange);
+    display: inline-block;
+    transform: scaleX(0.56) scaleY(1.06);
+    transform-origin: left bottom;
+    margin-right: -0.22em;
+  }
+  .pw-en.blue-init .g-init {
+    color: var(--blue);
+  }
+  .pw-cn {
+    font-family: var(--cn-black);
+    font-weight: 900;
+    font-size: clamp(22px, 2.4vw, 34px);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* 滚动文字通用样式：裸排无框、混排特殊字体锚点，呼吸感极强 */
+  .scroll-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .p-entry {
+    opacity: 0.28;
+    transform: translateY(20px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  }
+  .p-entry.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .p-meta {
+    font-family: var(--anton);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .p-meta.blue { color: #4C6FFF; }
+  .p-head {
+    font-family: var(--serif-cn);
+    font-weight: 900;
+    font-size: clamp(24px, 2.3vw, 32px);
+    line-height: 1.32;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .p-role {
+    font-family: var(--serif-art);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .p-body {
+    font-size: 15.5px;
+    line-height: 1.88;
+    color: rgba(242, 235, 221, 0.84);
+  }
+  .p-body strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+  .p-body .proj-highlight {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* ==================== 第 02 章 · 坐标与起点（位置②：左上宽幅上海太空夜景图钉死 + 右窄栏文字滚动） ==================== */
+  .sh-media-pin {
+    position: absolute;
+    left: 0;
+    top: 9vh;
+    width: 55%;
+  }
+  .sh-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.6;
+    overflow: hidden;
+    background: #050507;
+  }
+  .sh-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(var(--sh-zoom, 1.02));
+    transition: transform 0.2s linear;
+  }
+  .sh-pulse {
+    position: absolute;
+    left: 52%;
+    top: 48%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 0 rgba(255, 79, 18, 0.85);
+    animation: pulseRing 2.2s infinite ease-out;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(255, 79, 18, 0.85); }
+    80%, 100% { box-shadow: 0 0 0 24px rgba(255, 79, 18, 0); }
+  }
+  .sh-caption-bar {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+  .sh-caption-bar b { color: var(--orange); font-weight: 600; }
+
+  .sh-lane {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: -84vh auto 0;
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 44vh;
+  }
+  .sh-lane .scroll-prose {
+    width: 36%;
+    min-width: 340px;
+  }
+  .domains-inline {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(242, 235, 221, 0.16);
+    font-family: var(--cn-black);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--ivory);
+    line-height: 2;
+  }
+  .domains-inline i {
+    font-style: normal;
+    color: var(--orange);
+    margin: 0 8px;
+  }
+
+  /* ==================== 第 03 章 · 实战履历链（左右彻底翻转！左栏滚履历 + 位置③：右侧钉死动态折叠建筑） ==================== */
+  .exp-media-pin {
+    position: absolute;
+    right: 0;
+    top: 9vh;
+    width: 35%;
+    max-width: 440px;
+  }
+  .exp-vid-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    overflow: hidden;
+    background: #0D1426;
+  }
+  .exp-vid-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .exp-lane {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: -86vh auto 0;
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: 46vh;
+  }
+  .exp-lane .scroll-prose {
+    width: 50%;
+    max-width: 610px;
+  }
+
+  /* ==================== 第 04 章 · 能力与工作流（左下双行实色巨字钉死 + 右窄栏穿插位置④建筑生长视频 + 返回按钮） ==================== */
+  .wf-wordmark-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 60%;
+  }
+  .wf-wordmark-stack .pw-en {
+    font-size: clamp(78px, 11.2vw, 162px);
+    line-height: 0.88;
+  }
+
+  .wf-lane {
+    position: relative;
+    z-index: 4;
+    max-width: 1320px;
+    margin: -88vh auto 0;
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 20vh;
+  }
+  .wf-lane .scroll-prose {
+    width: 34%;
+    min-width: 360px;
+    gap: 44px;
+  }
+  /* 位置④：直接嵌在右侧窄栏文字中间的循环建筑生长视频 */
+  .wf-inline-loop {
+    width: 100%;
+    margin: 8px 0;
+  }
+  .wf-inline-loop-box {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #101014;
+  }
+  .wf-inline-loop-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .wf-inline-cap {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .stack-table {
+    border-top: 1px solid rgba(242, 235, 221, 0.2);
+  }
+  .stack-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(242, 235, 221, 0.14);
+  }
+  .stack-row .k {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+    font-weight: 700;
+  }
+  .stack-row.ai .k { color: #4C6FFF; }
+  .stack-row .v {
+    font-family: var(--anton);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-align: right;
+  }
+
+  /* 栏尾返回选择界面按钮（学 ulakluz 1px 描边药丸 + 我们的 >>> 引导语言） */
+  .return-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    height: 52px;
+    padding: 0 28px;
+    margin-top: 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 235, 221, 0.6);
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    align-self: flex-start;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .return-pill:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+    transform: translateX(-4px);
+  }
+
+  .foot-bar {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 32px 64px 42px;
+    border-top: 1px solid rgba(242, 235, 221, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  @media (max-width: 980px) {
+    .topbar, .hero, .sec-manifesto, .sticky-chapter, .foot-bar { padding-left: 22px; padding-right: 22px; }
+    .sec-manifesto { height: auto; padding-bottom: 64px; }
+    .manifesto-pin { position: relative; height: auto; flex-direction: column; gap: 36px; }
+    .manifesto-sticky { width: 100%; height: auto; }
+    .manifesto-hang { height: 54vh; }
+    .manifesto-stage { height: auto; flex-direction: column; gap: 32px; align-items: stretch; }
+    .m1-slide { position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto; grid-template-columns: 1fr; row-gap: 8px; }
+    .m1-dots { display: none; }
+    .pin-stage { position: relative; height: auto; padding: 56px 0 28px; }
+    .floor-mask { display: none; }
+    .sh-media-pin, .exp-media-pin { position: relative; top: 0; width: 100%; max-width: none; margin-bottom: 24px; }
+    .sh-lane, .exp-lane, .wf-lane { margin-top: 0; padding-bottom: 56px; justify-content: flex-start; }
+    .sh-lane .scroll-prose, .exp-lane .scroll-prose, .wf-lane .scroll-prose, .wf-wordmark-stack { width: 100%; min-width: 0; }
+  }
+</style>
+<style>@font-face{font-family:"UnifrakturMaguntia";src:url("assets/fonts/UnifrakturMaguntia-Book.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}</style>
+</head>
+<body>
+
+  <!-- 顶栏：仅保留左上角 711 | 三文一蓝文 -->
+  <header class="topbar">
+    <a class="brand-lock" href="index.html#choose" data-return>
+      <img src="assets/logo_711.png" alt="711" />
+      <span class="sep" aria-hidden="true"></span>
+      <span class="cn-name">三文一蓝文</span>
+    </a>
+  </header>
+
+  <!-- 开屏 Hero：方案 2 打招呼 + 鼠标移入/点击中英翻转与磁吸微互动 -->
+  <section class="hero" id="heroSec">
+    <div class="hero-inner">
+      <div class="greet-line">
+        <span class="flip-word" data-flip data-wide>
+          <span class="face-en g-anton">HELLO,</span>
+          <span class="face-cn g-cn-size">你好，</span>
+        </span>
+      </div>
+      <div class="greet-line">
+        <span class="flip-word" data-flip data-push style="font-size: clamp(72px, 9.6vw, 142px);">
+          <span class="face-en g-anton">I'M</span>
+          <span class="face-cn g-cn-size">我是</span>
+        </span>
+        <span class="hero-logo-mark" id="heroLogo" title="点击互动">
+          <img src="assets/logo_711.png" alt="711" />
+        </span>
+      </div>
+      <div class="greet-line">
+        <span class="flip-word" data-flip style="min-width: 7.4em;">
+          <span class="face-en g-gothic"><span class="g-gothic-inner">SEVEN ELEVEN</span></span>
+          <span class="face-cn g-cn-size blue">三文一蓝文。</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第 01 章 · 开篇宣言（品牌橙 #FF4F12 · 往下滚逐条单独登场） ==================== -->
+  <section class="sec-manifesto" id="s-manifesto">
+    <div class="manifesto-pin">
+      <!-- 位置①：左侧从顶缘直接垂挂钉死（黑白点阵动态人物） -->
+      <aside class="manifesto-sticky">
+        <div class="manifesto-hang">
+          <video src="assets/profile_01_intro.mp4" autoplay loop muted playsinline></video>
+        </div>
+      </aside>
+
+      <!-- 右侧舞台：一条展示完，往下滚再切换下一条 -->
+      <div class="manifesto-stage">
+        <div class="m1-slide is-active" data-m="0">
+          <span class="m1-strike">复制网红模板</span>
+          <span class="m1-arrow">→</span>
+          <span class="m1-yes">跨 5 界长出专属形式</span>
+        </div>
+
+        <div class="m1-slide" data-m="1">
+          <span class="m1-strike">只会画空想图</span>
+          <span class="m1-arrow">→</span>
+          <span class="m1-yes">知材料 · 重落地配合</span>
+        </div>
+
+        <div class="m1-slide" data-m="2">
+          <span class="m1-strike">死磕传统低效</span>
+          <span class="m1-arrow">→</span>
+          <span class="m1-yes"><img class="m1-inline-logo" src="assets/logo_711.png" alt="711">空间手艺 × AI 加速</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第 02 章 · 坐标与起点（上海太空夜景 + 底部实色钉死 Shanghai） ==================== -->
+  <section class="sticky-chapter" id="s-shanghai">
+    <div class="pin-stage">
+      <!-- 位置②：左上宽幅上海太空夜景图钉死 -->
+      <div class="sh-media-pin">
+        <div class="sh-img-wrap">
+          <img src="assets/profile_shanghai.jpg" id="shImg" alt="上海太空夜景路网" />
+          <span class="sh-pulse" aria-hidden="true"></span>
+        </div>
+        <div class="sh-caption-bar">
+          <span>31°14'N · 121°28'E · YANGTZE DELTA</span>
+          <b>SHANGHAI ORIGIN</b>
+        </div>
+      </div>
+
+      <div class="floor-mask" aria-hidden="true"></div>
+      <div class="stage-rule"></div>
+      <div class="pinned-wordmark">
+        <span class="pw-en"><span class="g-init">S</span>hanghai</span>
+        <span class="pw-cn">坐标与起点</span>
+      </div>
+    </div>
+
+    <!-- 右侧窄栏滚动文字 -->
+    <div class="sh-lane">
+      <div class="scroll-prose">
+        <article class="p-entry in-view">
+          <div class="p-meta">2022.09 – 2026.06 · SHANGHAI</div>
+          <h2 class="p-head">上海 · 室内设计本科</h2>
+          <div class="p-role">上海师范大学天华学院</div>
+          <p class="p-body">
+            四年上海一线城市商业与展陈语境培养，习惯直接去真实的城市街区、商业现场与展览空间里观察尺度、灯光与材料关系，而非闭门造车照搬套路。
+          </p>
+          <p class="p-body" style="margin-top:16px;">
+            从不同学科与媒介汲取语言，作品横跨五大空间维度：
+          </p>
+          <div class="domains-inline">
+            商业空间<i>/</i>展陈设计<i>/</i>居住空间<i>/</i>景观设计<i>/</i>公共艺术
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第 03 章 · 实战履历链（左右翻转！左滚 4 段履历 + 右侧钉死折叠建筑） ==================== -->
+  <section class="sticky-chapter" id="s-experience">
+    <div class="pin-stage">
+      <!-- 位置③：右侧钉死 Axel de Stampa 动态折叠建筑 -->
+      <div class="exp-media-pin">
+        <div class="exp-vid-wrap">
+          <video src="assets/profile_03_arch.mp4" poster="assets/profile_03_arch.gif" autoplay loop muted playsinline></video>
+        </div>
+        <div class="sh-caption-bar">
+          <span>FIELD PRACTICE</span>
+          <b id="expNow">01 / 东辰美学</b>
+        </div>
+      </div>
+
+      <div class="floor-mask" aria-hidden="true"></div>
+      <div class="stage-rule"></div>
+      <div class="pinned-wordmark">
+        <span class="pw-en blue-init"><span class="g-init">E</span>xperience</span>
+        <span class="pw-cn">实战履历链</span>
+      </div>
+    </div>
+
+    <!-- 左侧滚动 4 段实战经历 -->
+    <div class="exp-lane">
+      <div class="scroll-prose">
+        <article class="p-entry exp-node in-view" data-label="01 / 东辰美学">
+          <div class="p-meta">2026.09 – 2026.12</div>
+          <h3 class="p-head">东辰美学</h3>
+          <div class="p-role">设计助理 · 商业空间实战</div>
+          <p class="p-body">
+            参与真实商业空间项目<span class="proj-highlight">《青春足迹—初禧（理工大学店）》</span>。协助完成商业空间效果图制作、软装清单整理及基础 <strong>AutoCAD 施工图</strong>绘制配合，在真实项目里跟进从方案表现到图纸落地的推进流程。
+          </p>
+        </article>
+
+        <article class="p-entry exp-node" data-label="02 / 贵州建明建筑">
+          <div class="p-meta">2026.01 – 2026.03</div>
+          <h3 class="p-head">贵州建明建筑工程有限责任公司</h3>
+          <div class="p-role">设计助理 · 工程现场与竣工核对</div>
+          <p class="p-body">
+            负责竣工图纸与现场实际数据核对、工程量校对；整理竣工资料与项目台账，配合基础图纸修改与现场施工协作。
+          </p>
+        </article>
+
+        <article class="p-entry exp-node" data-label="03 / 欧派大家居">
+          <div class="p-meta">2024.07 – 2024.09</div>
+          <h3 class="p-head">欧派大家居专卖店</h3>
+          <div class="p-role">全案设计助理 · 平面图与材料认知</div>
+          <p class="p-body">
+            协助梳理居住户型平面图与客户需求，配合推进方案修改与表现；在一线门店深入熟悉全屋定制行业流程、常用板材及工艺材料。
+          </p>
+        </article>
+
+        <article class="p-entry exp-node" data-label="04 / 上海全态团">
+          <div class="p-meta">2024.03 – 2024.06</div>
+          <h3 class="p-head">上海全态团科技有限公司</h3>
+          <div class="p-role">详情页设计 · 商业视觉表达</div>
+          <p class="p-body">
+            负责电商详情页视觉设计与产品精修，沉淀商业视觉节奏与排版敏感度；整理品牌素材库并输出活动视觉物料。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第 04 章 · 能力与工作流（左下双行实色巨字钉死 + 右窄栏穿插建筑生长视频 + 返回选择界面） ==================== -->
+  <section class="sticky-chapter" id="s-workflow">
+    <div class="pin-stage">
+      <div class="stage-rule"></div>
+      <div class="wf-wordmark-stack">
+        <div class="pinned-wordmark">
+          <span class="pw-en"><span class="g-init">W</span>orkflow</span>
+        </div>
+        <div class="pinned-wordmark">
+          <span class="pw-en blue-init"><span class="g-init">&amp;</span> Craft</span>
+          <span class="pw-cn">能力与工具链</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧窄栏独立通道：文字 + 位置④内嵌生长视频 + 专业软件栈 + 返回选择按钮 -->
+    <div class="wf-lane">
+      <div class="scroll-prose">
+        <article class="p-entry in-view">
+          <div class="p-meta">DELIVERABLES · 能直接接手的工作</div>
+          <h3 class="p-head">方案快推与商业写实双轨</h3>
+          <p class="p-body">
+            前期用 <strong>SU + Enscape</strong> 快速建立体块关系与实时光影，缩短沟通周期；商业汇报与定调阶段用 <strong>3ds Max + Corona</strong> 深挖材质与光影氛围。
+          </p>
+        </article>
+
+        <article class="p-entry">
+          <h3 class="p-head">基础制图、清单与现场配合</h3>
+          <p class="p-body">
+            能用 <strong>AutoCAD</strong> 完成平面布置与基础施工图绘制配合，协助整理软装物料清单；接触过全屋常用材料与现场竣工数据核对，愿在项目实战中持续打磨制图深度。
+          </p>
+        </article>
+
+        <!-- 位置④：直接穿插嵌在右侧窄栏段落之间的建筑生长循环视频 -->
+        <div class="wf-inline-loop p-entry">
+          <div class="wf-inline-loop-box">
+            <video src="assets/profile_04_workflow.mp4" poster="assets/profile_04_workflow.gif" autoplay loop muted playsinline></video>
+          </div>
+          <div class="wf-inline-cap">
+            <span>SKETCH → MODEL → CAD → AI</span>
+            <span>WORKFLOW LOOP</span>
+          </div>
+        </div>
+
+        <article class="p-entry">
+          <div class="p-meta blue">AI PIPELINE · 动态传播与提效</div>
+          <h3 class="p-head">AI 空间动态宣传视频</h3>
+          <p class="p-body">
+            将项目静态效果图转化为<strong>人物在真实空间中自然活动的商业宣传短片</strong>，让方案在落地前先“活”起来；你当前浏览的这套交互作品集网站，亦由本人联合 AI 独立构建落地。
+          </p>
+        </article>
+
+        <div class="stack-table p-entry">
+          <div class="stack-row"><span class="k">制图</span><span class="v">AutoCAD</span></div>
+          <div class="stack-row"><span class="k">建模 + 渲染</span><span class="v">SU + ENS / 3DS + CR</span></div>
+          <div class="stack-row"><span class="k">后期表现</span><span class="v">Photoshop</span></div>
+          <div class="stack-row ai"><span class="k">AI 工具</span><span class="v">Codex / Antigravity / Claude</span></div>
+        </div>
+
+        <a class="return-pill" href="index.html#choose" data-return>
+          <span>← 返回选择界面</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-bar">
+    <span>711 · 三文一蓝文 · SEVEN ELEVEN</span>
+    <span>SHANGHAI · SPATIAL DESIGN</span>
+  </footer>
+
+<script>
+(() => {
+  // 首屏打招呼微互动：① 鼠标悬停任意词块中英翻转；② 点击词块或 711 Logo 触发三行连锁问候翻转；③ 轻微光标跟随视差
+  const flipWords = [...document.querySelectorAll('[data-flip]')];
+  flipWords.forEach(w => {
+    w.addEventListener('click', () => w.classList.toggle('flipped'));
+  });
+  document.getElementById('heroLogo')?.addEventListener('click', () => {
+    const anyUnflipped = flipWords.some(w => !w.classList.contains('flipped'));
+    flipWords.forEach((w, idx) => {
+      setTimeout(() => w.classList.toggle('flipped', anyUnflipped), idx * 90);
+    });
+  });
+  const heroSec = document.getElementById('heroSec');
+  heroSec?.addEventListener('pointermove', e => {
+    const r = heroSec.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    flipWords.forEach((w, i) => {
+      const depth = (i + 1) * 4;
+      w.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth * 0.5).toFixed(1)}px, 0)`;
+    });
+  }, { passive: true });
+  heroSec?.addEventListener('pointerleave', () => {
+    flipWords.forEach(w => { w.style.transform = ''; });
+  });
+
+  // 第 01 章橙色宣言区：随向下滚动进度，3 条反差词条逐条单独登场（一条看完再出下一条）
+  const mSec = document.getElementById('s-manifesto');
+  const mSlides = [...document.querySelectorAll('.m1-slide')];
+  const updateManifestoSlide = () => {
+    if (!mSec || !mSlides.length || window.innerWidth <= 980) return;
+    const r = mSec.getBoundingClientRect();
+    const scrollable = Math.max(1, r.height - window.innerHeight);
+    const prog = Math.min(0.999, Math.max(0, -r.top / scrollable));
+    const activeIdx = Math.min(mSlides.length - 1, Math.floor(prog * mSlides.length));
+    mSlides.forEach((sl, i) => {
+      sl.classList.toggle('is-active', i === activeIdx);
+      sl.classList.toggle('is-past', i < activeIdx);
+    });
+  };
+  window.addEventListener('scroll', updateManifestoSlide, { passive: true });
+  window.addEventListener('resize', updateManifestoSlide);
+  updateManifestoSlide();
+
+  // 滚入视口渐显上浮（后续章节）
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) en.target.classList.add('in-view');
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  document.querySelectorAll('.p-entry').forEach(el => revealObs.observe(el));
+
+  // 第 3 章实战履历滚动联动右侧角标
+  const expNow = document.getElementById('expNow');
+  const expObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting && expNow && en.target.dataset.label) {
+        expNow.textContent = en.target.dataset.label;
+      }
+    });
+  }, { rootMargin: '-30% 0px -45% 0px', threshold: 0.1 });
+  document.querySelectorAll('.exp-node').forEach(el => expObs.observe(el));
+
+  // 第 2 章上海夜景图随滚动微呼吸视差
+  const shSec = document.getElementById('s-shanghai');
+  const shImg = document.getElementById('shImg');
+  window.addEventListener('scroll', () => {
+    if (!shSec || !shImg) return;
+    const r = shSec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+    shImg.style.setProperty('--sh-zoom', (1.01 + p * 0.12).toFixed(4));
+  }, { passive: true });
+
+  // 返回选择界面（接入全站统一无痕过场，直落第二屏橙/蓝选路门）
+  document.querySelectorAll('[data-return]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      if (window.SE711_TRANSITION) {
+        window.SE711_TRANSITION.go('index.html#choose', { bg: '#08080A', dir: 'down' });
+      } else {
+        window.location.href = 'index.html#choose';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
