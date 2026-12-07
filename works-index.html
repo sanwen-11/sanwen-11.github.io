@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>空间序列 · 三文一蓝文</title>
 <script src="transition.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #08080A;
@@ -387,7 +384,7 @@
             <a class="work-row ${isEven ? "even" : "odd"}" href="work.html?slug=${encodeURIComponent(w.slug)}"
                style="--brand-color:${tone.color};--brand-aura:${tone.aura};">
               <div class="row-media">
-                <img src="${w.cover}" alt="${w.title}" loading="${idx < 2 ? "eager" : "lazy"}" />
+                <img src="${w.cover}" alt="${w.title}" loading="${idx < 4 ? "eager" : "lazy"}" decoding="async" />
               </div>
               <div class="row-copy">
                 <div class="row-meta">

@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SEVEN ELEVEN IS WHO? · 三文一蓝文</title>
 <script src="transition.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #08080A;
@@ -477,7 +474,7 @@
         </span>
       </div>
       <div class="peek peek-works" aria-hidden="true">
-        <img src="assets/works_peek.jpg" alt="">
+        <img src="assets/works_peek.webp" alt="">
       </div>
     </a>
   </section>
@@ -781,7 +778,7 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, bgTexture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgImg);
   };
-  bgImg.src = "assets/bg_space.jpg";
+  bgImg.src = "assets/bg_space.webp";
 
   const vs = compile(gl.VERTEX_SHADER, VERTEX);
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);

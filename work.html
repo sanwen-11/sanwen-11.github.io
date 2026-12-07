@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>空间画册 · 三文一蓝文</title>
 <script src="transition.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #08080A;
@@ -749,7 +746,7 @@
 
       if (slug === "vault") {
         if (window.SE711_VAULT.hasStoredKey()) {
-          root.innerHTML = '<section class="gate-screen"><h2>正在解密空间档案</h2><p>请稍候片刻，高清图文与影像正在浏览器本地解密…</p></section>';
+          root.innerHTML = '<section class="gate-screen"><h2>正在解密空间画册</h2><p>请稍候片刻，高清图文正在本地解密…</p></section>';
           const ok = await window.SE711_VAULT.restore(true);
           if (!ok) window.SE711_VAULT.lock();
         }
@@ -915,7 +912,8 @@
             </div>
             <div class="breathe-stage reveal">
               <video
-                src="${work.video.src}"
+                id="breatheVideo"
+                ${work.video.src ? `src="${work.video.src}"` : ""}
                 poster="${work.video.poster || work.hero}"
                 autoplay
                 muted
@@ -1072,6 +1070,23 @@
       }, { passive: true });
       window.addEventListener("resize", onScrollFrame);
       onScrollFrame();
+
+      function attachVaultVideo(srcUrl) {
+        const vid = document.getElementById("breatheVideo");
+        if (vid && srcUrl && !vid.getAttribute("src")) {
+          vid.src = srcUrl;
+          vid.load();
+          const p = vid.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      }
+      window.addEventListener("se711:vault-video-ready", (ev) => {
+        if (ev && ev.detail) attachVaultVideo(ev.detail);
+      });
+      if (slug === "vault" && window.SE711_VAULT) {
+        const latest = window.SE711_VAULT.getCachedWork();
+        if (latest && latest.video && latest.video.src) attachVaultVideo(latest.video.src);
+      }
     })();
   </script>
 </body>

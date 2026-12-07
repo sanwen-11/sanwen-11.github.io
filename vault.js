@@ -7,6 +7,7 @@
   let cachedKey = null;
   let cachedManifest = null;
   let cachedWork = null;
+  let videoDecrypting = null;
   const blobMap = new Map();
 
   function b64ToBytes(b64) {
@@ -30,26 +31,42 @@
     );
   }
 
-  async function decryptBin(url, key) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("vault fetch failed: " + res.status);
-    const buf = new Uint8Array(await res.arrayBuffer());
+  async function decryptArrayBuffer(bufBytes, key) {
+    const buf = new Uint8Array(bufBytes);
     const iv = buf.slice(0, 12);
     const data = buf.slice(12);
     return crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
   }
 
-  async function decryptEntry(entry) {
+  async function decryptBin(url, key, highPriority) {
+    const opts = highPriority ? { priority: "high" } : undefined;
+    const res = await fetch(url, opts);
+    if (!res.ok) throw new Error("vault fetch failed: " + res.status);
+    return decryptArrayBuffer(await res.arrayBuffer(), key);
+  }
+
+  async function decryptEntry(entry, highPriority) {
     if (blobMap.has(entry.path)) return blobMap.get(entry.path);
-    const plain = await decryptBin("assets/vault/" + entry.id + ".bin", cachedKey);
+    const plain = await decryptBin("assets/vault/" + entry.id + ".bin", cachedKey, highPriority);
     const blob = new Blob([plain], { type: entry.mime });
     const url = URL.createObjectURL(blob);
     blobMap.set(entry.path, url);
     return url;
   }
 
+  async function runPool(items, concurrency, fn) {
+    let i = 0;
+    const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+      while (i < items.length) {
+        const cur = items[i++];
+        await fn(cur);
+      }
+    });
+    await Promise.all(workers);
+  }
+
   function mapWorkUrls(work) {
-    const resolve = (p) => blobMap.get(p) || p;
+    const resolve = (p) => blobMap.get(p) || "";
     const w = JSON.parse(JSON.stringify(work));
     w.cover = resolve(w.cover);
     w.hero = resolve(w.hero);
@@ -62,20 +79,46 @@
     });
     if (w.video) {
       w.video.src = resolve(w.video.src);
-      if (w.video.poster) w.video.poster = resolve(w.video.poster);
+      w.video._pending = !w.video.src;
+      if (w.video.poster) w.video.poster = resolve(w.video.poster) || w.hero;
     }
     return w;
+  }
+
+  function startBackgroundVideoDecrypt(vidEntries) {
+    if (!vidEntries.length || videoDecrypting) return;
+    videoDecrypting = (async () => {
+      try {
+        for (const e of vidEntries) {
+          if (!cachedKey) return;
+          await decryptEntry(e, false);
+        }
+        if (cachedManifest && cachedKey) {
+          cachedWork = mapWorkUrls(cachedManifest.work);
+          if (cachedWork && cachedWork.video && cachedWork.video.src) {
+            window.dispatchEvent(new CustomEvent("se711:vault-video-ready", { detail: cachedWork.video.src }));
+          }
+        }
+      } catch (_) {
+        // 视频下载或解密异常时不破坏图文阅读体验
+      } finally {
+        videoDecrypting = null;
+      }
+    })();
   }
 
   async function unlockWithPass(pass, fullMedia) {
     const cleanPass = String(pass || "").trim();
     if (!cleanPass) return false;
     try {
-      const metaRes = await fetch("assets/vault/meta.json");
-      if (!metaRes.ok) return false;
-      const meta = await metaRes.json();
+      const [metaRes, mRes] = await Promise.all([
+        fetch("assets/vault/meta.json", { priority: "high" }),
+        fetch("assets/vault/m.bin", { priority: "high" })
+      ]);
+      if (!metaRes.ok || !mRes.ok) return false;
+      const [meta, mBytes] = await Promise.all([metaRes.json(), mRes.arrayBuffer()]);
       const key = await deriveAesKey(cleanPass, meta);
-      const mPlain = await decryptBin("assets/vault/m.bin", key);
+      const mPlain = await decryptArrayBuffer(mBytes, key);
       const manifest = JSON.parse(new TextDecoder().decode(mPlain));
 
       cachedKey = key;
@@ -83,18 +126,23 @@
       try { sessionStorage.setItem(PASS_KEY, cleanPass); } catch (_) {}
 
       if (fullMedia) {
-        // 先并发解密全部静态图，保证首屏秒开；视频同样解密后挂载
-        const imgEntries = manifest.files.filter(f => !f.mime.startsWith("video/"));
+        const imgEntries = manifest.files.filter(f => !f.mime.startsWith("video/") && f.id !== "f000");
         const vidEntries = manifest.files.filter(f => f.mime.startsWith("video/"));
-        await Promise.all(imgEntries.map(e => decryptEntry(e)));
-        await Promise.all(vidEntries.map(e => decryptEntry(e)));
+        // 优先解开首屏 Hero 图，再以 4 路并发拉其余轻量化 WebP 静态图
+        const heroEntry = imgEntries.find(e => e.isHero);
+        const restImgs = imgEntries.filter(e => e !== heroEntry);
+        if (heroEntry) await decryptEntry(heroEntry, true);
+        await runPool(restImgs, 4, e => decryptEntry(e, true));
+
+        cachedWork = mapWorkUrls(manifest.work);
+        // 第 4 幕 49MB 视频后台异步解密，绝不阻塞首屏打开
+        startBackgroundVideoDecrypt(vidEntries);
       } else {
-        // 列表页仅先解密封面图（~1MB，瞬间出图）
         const coverEntry = manifest.files.find(f => f.path === manifest.work.cover) || manifest.files[0];
-        if (coverEntry) await decryptEntry(coverEntry);
+        if (coverEntry) await decryptEntry(coverEntry, true);
+        cachedWork = mapWorkUrls(manifest.work);
       }
 
-      cachedWork = mapWorkUrls(manifest.work);
       return true;
     } catch (_) {
       return false;
@@ -118,6 +166,7 @@
     cachedKey = null;
     cachedManifest = null;
     cachedWork = null;
+    videoDecrypting = null;
   }
 
   window.SE711_VAULT = {
